@@ -1,0 +1,560 @@
+{
+  "project": "Advanced Genetic Disorder Prediction Model Empowered with Deep Learning (AGDPM)",
+  "model_version": "1.0.0",
+  "training_date": "2026-11-28T13:41:33.848789+00:00",
+  "confidence_threshold": 0.8,
+  "dataset_size": 1000,
+  "train_size": 800,
+  "test_size": 200,
+  "target_column": "Genetic_Disorder_Classification",
+  "class_names": [
+    "Multifactorial genetic disorder",
+    "Single gene inherited disease"
+  ],
+  "class_distribution": {
+    "Single gene inherited disease": 795,
+    "Multifactorial genetic disorder": 205
+  },
+  "excluded_leakage_columns": [
+    "Disease",
+    "Disease_Subclass"
+  ],
+  "feature_columns": [
+    "Age",
+    "Gender",
+    "Family_History",
+    "Hemoglobin",
+    "Fetal_Hemoglobin",
+    "RDW_CV",
+    "Serum_Ferritin",
+    "BRCA1_Expression",
+    "p53_Mutation",
+    "Sweat_Chloride",
+    "Sickled_RBC_Percent",
+    "IL6_Level"
+  ],
+  "feature_statistics": {
+    "Age": {
+      "dtype": "int64",
+      "null_count": 0,
+      "min": 10.0,
+      "max": 69.0,
+      "mean": 40.075,
+      "median": 41.0,
+      "std": 17.39,
+      "unique_count": 60
+    },
+    "Gender": {
+      "dtype": "int64",
+      "null_count": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.494,
+      "median": 0.0,
+      "std": 0.5002,
+      "unique_count": 2
+    },
+    "Family_History": {
+      "dtype": "int64",
+      "null_count": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.404,
+      "median": 0.0,
+      "std": 0.4909,
+      "unique_count": 2
+    },
+    "Hemoglobin": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": 4.2,
+      "max": 17.03,
+      "mean": 10.4832,
+      "median": 10.41,
+      "std": 2.9619,
+      "unique_count": 655
+    },
+    "Fetal_Hemoglobin": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": -1.43,
+      "max": 28.75,
+      "mean": 7.9528,
+      "median": 4.51,
+      "std": 7.7035,
+      "unique_count": 677
+    },
+    "RDW_CV": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": 9.48,
+      "max": 23.83,
+      "mean": 15.2704,
+      "median": 14.545,
+      "std": 2.4858,
+      "unique_count": 576
+    },
+    "Serum_Ferritin": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": 6.93,
+      "max": 193.74,
+      "mean": 99.6488,
+      "median": 105.39,
+      "std": 37.2161,
+      "unique_count": 961
+    },
+    "BRCA1_Expression": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": -0.11,
+      "max": 1.15,
+      "mean": 0.3127,
+      "median": 0.24,
+      "std": 0.249,
+      "unique_count": 110
+    },
+    "p53_Mutation": {
+      "dtype": "int64",
+      "null_count": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.147,
+      "median": 0.0,
+      "std": 0.3543,
+      "unique_count": 2
+    },
+    "Sweat_Chloride": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": 18.16,
+      "max": 88.8,
+      "mean": 46.5386,
+      "median": 42.495,
+      "std": 13.8085,
+      "unique_count": 868
+    },
+    "Sickled_RBC_Percent": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": -1.66,
+      "max": 48.9,
+      "mean": 6.708,
+      "median": 1.215,
+      "std": 11.8257,
+      "unique_count": 488
+    },
+    "IL6_Level": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": -0.59,
+      "max": 34.12,
+      "mean": 10.5152,
+      "median": 6.65,
+      "std": 7.6293,
+      "unique_count": 754
+    }
+  },
+  "best_model": {
+    "model_name": "Logistic Regression",
+    "framework": "scikit-learn",
+    "accuracy": 0.97,
+    "precision": 0.9697,
+    "recall": 0.97,
+    "f1_score": 0.9697,
+    "macro_precision": 0.9619,
+    "macro_recall": 0.9449,
+    "macro_f1": 0.9531,
+    "weighted_f1": 0.9697,
+    "roc_auc": 0.9492,
+    "cv_macro_f1": 0.9729,
+    "confusion_matrix": [
+      [
+        37,
+        4
+      ],
+      [
+        2,
+        157
+      ]
+    ],
+    "classification_report": {
+      "Multifactorial genetic disorder": {
+        "precision": 0.9487179487179487,
+        "recall": 0.9024390243902439,
+        "f1-score": 0.925,
+        "support": 41.0
+      },
+      "Single gene inherited disease": {
+        "precision": 0.9751552795031055,
+        "recall": 0.9874213836477987,
+        "f1-score": 0.98125,
+        "support": 159.0
+      },
+      "accuracy": 0.97,
+      "macro avg": {
+        "precision": 0.9619366141105271,
+        "recall": 0.9449302040190213,
+        "f1-score": 0.953125,
+        "support": 200.0
+      },
+      "weighted avg": {
+        "precision": 0.9697356266921483,
+        "recall": 0.97,
+        "f1-score": 0.96971875,
+        "support": 200.0
+      }
+    },
+    "classification_report_text": "                                 precision    recall  f1-score   support\n\nMultifactorial genetic disorder       0.95      0.90      0.93        41\n  Single gene inherited disease       0.98      0.99      0.98       159\n\n                       accuracy                           0.97       200\n                      macro avg       0.96      0.94      0.95       200\n                   weighted avg       0.97      0.97      0.97       200\n",
+    "best_params": {
+      "classifier__C": "0.1",
+      "classifier__class_weight": "balanced"
+    }
+  },
+  "models": [
+    {
+      "model_name": "Logistic Regression",
+      "framework": "scikit-learn",
+      "accuracy": 0.97,
+      "precision": 0.9697,
+      "recall": 0.97,
+      "f1_score": 0.9697,
+      "macro_precision": 0.9619,
+      "macro_recall": 0.9449,
+      "macro_f1": 0.9531,
+      "weighted_f1": 0.9697,
+      "roc_auc": 0.9492,
+      "cv_macro_f1": 0.9729,
+      "confusion_matrix": [
+        [
+          37,
+          4
+        ],
+        [
+          2,
+          157
+        ]
+      ],
+      "classification_report": {
+        "Multifactorial genetic disorder": {
+          "precision": 0.9487179487179487,
+          "recall": 0.9024390243902439,
+          "f1-score": 0.925,
+          "support": 41.0
+        },
+        "Single gene inherited disease": {
+          "precision": 0.9751552795031055,
+          "recall": 0.9874213836477987,
+          "f1-score": 0.98125,
+          "support": 159.0
+        },
+        "accuracy": 0.97,
+        "macro avg": {
+          "precision": 0.9619366141105271,
+          "recall": 0.9449302040190213,
+          "f1-score": 0.953125,
+          "support": 200.0
+        },
+        "weighted avg": {
+          "precision": 0.9697356266921483,
+          "recall": 0.97,
+          "f1-score": 0.96971875,
+          "support": 200.0
+        }
+      },
+      "classification_report_text": "                                 precision    recall  f1-score   support\n\nMultifactorial genetic disorder       0.95      0.90      0.93        41\n  Single gene inherited disease       0.98      0.99      0.98       159\n\n                       accuracy                           0.97       200\n                      macro avg       0.96      0.94      0.95       200\n                   weighted avg       0.97      0.97      0.97       200\n",
+      "best_params": {
+        "classifier__C": "0.1",
+        "classifier__class_weight": "balanced"
+      }
+    },
+    {
+      "model_name": "Decision Tree",
+      "framework": "scikit-learn",
+      "accuracy": 0.955,
+      "precision": 0.9547,
+      "recall": 0.955,
+      "f1_score": 0.9548,
+      "macro_precision": 0.9344,
+      "macro_recall": 0.9264,
+      "macro_f1": 0.9303,
+      "weighted_f1": 0.9548,
+      "roc_auc": 0.9143,
+      "cv_macro_f1": 0.9632,
+      "confusion_matrix": [
+        [
+          36,
+          5
+        ],
+        [
+          4,
+          155
+        ]
+      ],
+      "classification_report": {
+        "Multifactorial genetic disorder": {
+          "precision": 0.9,
+          "recall": 0.8780487804878049,
+          "f1-score": 0.8888888888888888,
+          "support": 41.0
+        },
+        "Single gene inherited disease": {
+          "precision": 0.96875,
+          "recall": 0.9748427672955975,
+          "f1-score": 0.9717868338557993,
+          "support": 159.0
+        },
+        "accuracy": 0.955,
+        "macro avg": {
+          "precision": 0.934375,
+          "recall": 0.9264457738917011,
+          "f1-score": 0.9303378613723441,
+          "support": 200.0
+        },
+        "weighted avg": {
+          "precision": 0.95465625,
+          "recall": 0.955,
+          "f1-score": 0.9547927551375827,
+          "support": 200.0
+        }
+      },
+      "classification_report_text": "                                 precision    recall  f1-score   support\n\nMultifactorial genetic disorder       0.90      0.88      0.89        41\n  Single gene inherited disease       0.97      0.97      0.97       159\n\n                       accuracy                           0.95       200\n                      macro avg       0.93      0.93      0.93       200\n                   weighted avg       0.95      0.95      0.95       200\n",
+      "best_params": {
+        "classifier__class_weight": "None",
+        "classifier__max_depth": "3",
+        "classifier__min_samples_split": "2"
+      }
+    },
+    {
+      "model_name": "Random Forest",
+      "framework": "scikit-learn",
+      "accuracy": 0.96,
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1_score": 0.96,
+      "macro_precision": 0.9386,
+      "macro_recall": 0.9386,
+      "macro_f1": 0.9386,
+      "weighted_f1": 0.96,
+      "roc_auc": 0.9505,
+      "cv_macro_f1": 0.9748,
+      "confusion_matrix": [
+        [
+          37,
+          4
+        ],
+        [
+          4,
+          155
+        ]
+      ],
+      "classification_report": {
+        "Multifactorial genetic disorder": {
+          "precision": 0.9024390243902439,
+          "recall": 0.9024390243902439,
+          "f1-score": 0.9024390243902439,
+          "support": 41.0
+        },
+        "Single gene inherited disease": {
+          "precision": 0.9748427672955975,
+          "recall": 0.9748427672955975,
+          "f1-score": 0.9748427672955975,
+          "support": 159.0
+        },
+        "accuracy": 0.96,
+        "macro avg": {
+          "precision": 0.9386408958429207,
+          "recall": 0.9386408958429207,
+          "f1-score": 0.9386408958429207,
+          "support": 200.0
+        },
+        "weighted avg": {
+          "precision": 0.96,
+          "recall": 0.96,
+          "f1-score": 0.96,
+          "support": 200.0
+        }
+      },
+      "classification_report_text": "                                 precision    recall  f1-score   support\n\nMultifactorial genetic disorder       0.90      0.90      0.90        41\n  Single gene inherited disease       0.97      0.97      0.97       159\n\n                       accuracy                           0.96       200\n                      macro avg       0.94      0.94      0.94       200\n                   weighted avg       0.96      0.96      0.96       200\n",
+      "best_params": {
+        "classifier__class_weight": "None",
+        "classifier__max_depth": "5",
+        "classifier__min_samples_split": "5",
+        "classifier__n_estimators": "200"
+      }
+    },
+    {
+      "model_name": "Gradient Boosting",
+      "framework": "scikit-learn",
+      "accuracy": 0.96,
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1_score": 0.96,
+      "macro_precision": 0.9386,
+      "macro_recall": 0.9386,
+      "macro_f1": 0.9386,
+      "weighted_f1": 0.96,
+      "roc_auc": 0.9551,
+      "cv_macro_f1": 0.9632,
+      "confusion_matrix": [
+        [
+          37,
+          4
+        ],
+        [
+          4,
+          155
+        ]
+      ],
+      "classification_report": {
+        "Multifactorial genetic disorder": {
+          "precision": 0.9024390243902439,
+          "recall": 0.9024390243902439,
+          "f1-score": 0.9024390243902439,
+          "support": 41.0
+        },
+        "Single gene inherited disease": {
+          "precision": 0.9748427672955975,
+          "recall": 0.9748427672955975,
+          "f1-score": 0.9748427672955975,
+          "support": 159.0
+        },
+        "accuracy": 0.96,
+        "macro avg": {
+          "precision": 0.9386408958429207,
+          "recall": 0.9386408958429207,
+          "f1-score": 0.9386408958429207,
+          "support": 200.0
+        },
+        "weighted avg": {
+          "precision": 0.96,
+          "recall": 0.96,
+          "f1-score": 0.96,
+          "support": 200.0
+        }
+      },
+      "classification_report_text": "                                 precision    recall  f1-score   support\n\nMultifactorial genetic disorder       0.90      0.90      0.90        41\n  Single gene inherited disease       0.97      0.97      0.97       159\n\n                       accuracy                           0.96       200\n                      macro avg       0.94      0.94      0.94       200\n                   weighted avg       0.96      0.96      0.96       200\n",
+      "best_params": {
+        "classifier__learning_rate": "0.05",
+        "classifier__max_depth": "3",
+        "classifier__n_estimators": "100"
+      }
+    },
+    {
+      "model_name": "XGBoost",
+      "framework": "xgboost",
+      "accuracy": 0.96,
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1_score": 0.96,
+      "macro_precision": 0.9386,
+      "macro_recall": 0.9386,
+      "macro_f1": 0.9386,
+      "weighted_f1": 0.96,
+      "roc_auc": 0.9445,
+      "cv_macro_f1": 0.9706,
+      "confusion_matrix": [
+        [
+          37,
+          4
+        ],
+        [
+          4,
+          155
+        ]
+      ],
+      "classification_report": {
+        "Multifactorial genetic disorder": {
+          "precision": 0.9024390243902439,
+          "recall": 0.9024390243902439,
+          "f1-score": 0.9024390243902439,
+          "support": 41.0
+        },
+        "Single gene inherited disease": {
+          "precision": 0.9748427672955975,
+          "recall": 0.9748427672955975,
+          "f1-score": 0.9748427672955975,
+          "support": 159.0
+        },
+        "accuracy": 0.96,
+        "macro avg": {
+          "precision": 0.9386408958429207,
+          "recall": 0.9386408958429207,
+          "f1-score": 0.9386408958429207,
+          "support": 200.0
+        },
+        "weighted avg": {
+          "precision": 0.96,
+          "recall": 0.96,
+          "f1-score": 0.96,
+          "support": 200.0
+        }
+      },
+      "classification_report_text": "                                 precision    recall  f1-score   support\n\nMultifactorial genetic disorder       0.90      0.90      0.90        41\n  Single gene inherited disease       0.97      0.97      0.97       159\n\n                       accuracy                           0.96       200\n                      macro avg       0.94      0.94      0.94       200\n                   weighted avg       0.96      0.96      0.96       200\n",
+      "best_params": {
+        "classifier__learning_rate": "0.05",
+        "classifier__max_depth": "3",
+        "classifier__n_estimators": "100",
+        "classifier__scale_pos_weight": "0.2579"
+      }
+    },
+    {
+      "model_name": "Artificial Neural Network (ANN)",
+      "framework": "tensorflow-keras",
+      "accuracy": 0.955,
+      "precision": 0.9555,
+      "recall": 0.955,
+      "f1_score": 0.9552,
+      "macro_precision": 0.9278,
+      "macro_recall": 0.9355,
+      "macro_f1": 0.9316,
+      "weighted_f1": 0.9552,
+      "roc_auc": 0.9509,
+      "cv_macro_f1": 0.9729,
+      "confusion_matrix": [
+        [
+          37,
+          4
+        ],
+        [
+          5,
+          154
+        ]
+      ],
+      "classification_report": {
+        "Multifactorial genetic disorder": {
+          "precision": 0.8809523809523809,
+          "recall": 0.9024390243902439,
+          "f1-score": 0.891566265060241,
+          "support": 41.0
+        },
+        "Single gene inherited disease": {
+          "precision": 0.9746835443037974,
+          "recall": 0.9685534591194969,
+          "f1-score": 0.9716088328075709,
+          "support": 159.0
+        },
+        "accuracy": 0.955,
+        "macro avg": {
+          "precision": 0.9278179626280891,
+          "recall": 0.9354962417548705,
+          "f1-score": 0.9315875489339059,
+          "support": 200.0
+        },
+        "weighted avg": {
+          "precision": 0.955468655816757,
+          "recall": 0.955,
+          "f1-score": 0.9552001064193683,
+          "support": 200.0
+        }
+      },
+      "classification_report_text": "                                 precision    recall  f1-score   support\n\nMultifactorial genetic disorder       0.88      0.90      0.89        41\n  Single gene inherited disease       0.97      0.97      0.97       159\n\n                       accuracy                           0.95       200\n                      macro avg       0.93      0.94      0.93       200\n                   weighted avg       0.96      0.95      0.96       200\n",
+      "best_params": {
+        "architecture": "64-32-16-1 MLP",
+        "epochs_trained": "28",
+        "batch_size": "32",
+        "class_weight": "balanced"
+      }
+    }
+  ]
+}

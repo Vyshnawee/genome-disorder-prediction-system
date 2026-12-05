@@ -1,0 +1,150 @@
+{
+  "total_records": 1000,
+  "duplicate_rows": 0,
+  "feature_count": 12,
+  "features": [
+    "Age",
+    "Gender",
+    "Family_History",
+    "Hemoglobin",
+    "Fetal_Hemoglobin",
+    "RDW_CV",
+    "Serum_Ferritin",
+    "BRCA1_Expression",
+    "p53_Mutation",
+    "Sweat_Chloride",
+    "Sickled_RBC_Percent",
+    "IL6_Level"
+  ],
+  "excluded_leakage_columns": [
+    "Disease",
+    "Disease_Subclass"
+  ],
+  "target_column": "Genetic_Disorder_Classification",
+  "class_distribution": {
+    "Single gene inherited disease": 795,
+    "Multifactorial genetic disorder": 205
+  },
+  "feature_statistics": {
+    "Age": {
+      "dtype": "int64",
+      "null_count": 0,
+      "min": 10.0,
+      "max": 69.0,
+      "mean": 40.075,
+      "median": 41.0,
+      "std": 17.39,
+      "unique_count": 60
+    },
+    "Gender": {
+      "dtype": "int64",
+      "null_count": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.494,
+      "median": 0.0,
+      "std": 0.5002,
+      "unique_count": 2
+    },
+    "Family_History": {
+      "dtype": "int64",
+      "null_count": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.404,
+      "median": 0.0,
+      "std": 0.4909,
+      "unique_count": 2
+    },
+    "Hemoglobin": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": 4.2,
+      "max": 17.03,
+      "mean": 10.4832,
+      "median": 10.41,
+      "std": 2.9619,
+      "unique_count": 655
+    },
+    "Fetal_Hemoglobin": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": -1.43,
+      "max": 28.75,
+      "mean": 7.9528,
+      "median": 4.51,
+      "std": 7.7035,
+      "unique_count": 677
+    },
+    "RDW_CV": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": 9.48,
+      "max": 23.83,
+      "mean": 15.2704,
+      "median": 14.545,
+      "std": 2.4858,
+      "unique_count": 576
+    },
+    "Serum_Ferritin": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": 6.93,
+      "max": 193.74,
+      "mean": 99.6488,
+      "median": 105.39,
+      "std": 37.2161,
+      "unique_count": 961
+    },
+    "BRCA1_Expression": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": -0.11,
+      "max": 1.15,
+      "mean": 0.3127,
+      "median": 0.24,
+      "std": 0.249,
+      "unique_count": 110
+    },
+    "p53_Mutation": {
+      "dtype": "int64",
+      "null_count": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.147,
+      "median": 0.0,
+      "std": 0.3543,
+      "unique_count": 2
+    },
+    "Sweat_Chloride": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": 18.16,
+      "max": 88.8,
+      "mean": 46.5386,
+      "median": 42.495,
+      "std": 13.8085,
+      "unique_count": 868
+    },
+    "Sickled_RBC_Percent": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": -1.66,
+      "max": 48.9,
+      "mean": 6.708,
+      "median": 1.215,
+      "std": 11.8257,
+      "unique_count": 488
+    },
+    "IL6_Level": {
+      "dtype": "float64",
+      "null_count": 0,
+      "min": -0.59,
+      "max": 34.12,
+      "mean": 10.5152,
+      "median": 6.65,
+      "std": 7.6293,
+      "unique_count": 754
+    }
+  }
+}
