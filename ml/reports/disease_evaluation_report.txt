@@ -1,0 +1,86 @@
+AGDPM Stage 2 Disease Classification Report (2026-12-12T12:10:32.299245+00:00)
+====================================================================
+Best Model: Random Forest
+Train Subset: 636 single-gene records | Test Subset: 159
+Class Balance Ratio: 1.0408 (Balanced=True)
+
+--- Logistic Regression (scikit-learn) ---
+Accuracy: 0.9497 | Precision(W): 0.9503 | Recall(W): 0.9497 | F1(W): 0.9494 | Macro-F1: 0.9483 | ROC-AUC: 0.9822 | CV Macro-F1: 0.9624 | Train Macro-F1: 0.9640 | Overfit Gap: +0.0157
+                    precision    recall  f1-score   support
+
+   Cystic Fibrosis       0.96      0.96      0.96        49
+        Hemophilia       0.94      0.92      0.93        37
+Sickle Cell Anemia       0.97      0.91      0.94        34
+       Thalassemia       0.93      1.00      0.96        39
+
+          accuracy                           0.95       159
+         macro avg       0.95      0.95      0.95       159
+      weighted avg       0.95      0.95      0.95       159
+
+--- Decision Tree (scikit-learn) ---
+Accuracy: 0.9371 | Precision(W): 0.9376 | Recall(W): 0.9371 | F1(W): 0.9370 | Macro-F1: 0.9378 | ROC-AUC: 0.9604 | CV Macro-F1: 0.9451 | Train Macro-F1: 0.9734 | Overfit Gap: +0.0356
+                    precision    recall  f1-score   support
+
+   Cystic Fibrosis       0.92      0.94      0.93        49
+        Hemophilia       0.94      0.89      0.92        37
+Sickle Cell Anemia       0.97      0.94      0.96        34
+       Thalassemia       0.93      0.97      0.95        39
+
+          accuracy                           0.94       159
+         macro avg       0.94      0.94      0.94       159
+      weighted avg       0.94      0.94      0.94       159
+
+--- Random Forest (scikit-learn) ---
+Accuracy: 0.9434 | Precision(W): 0.9452 | Recall(W): 0.9434 | F1(W): 0.9431 | Macro-F1: 0.9424 | ROC-AUC: 0.9841 | CV Macro-F1: 0.9672 | Train Macro-F1: 0.9766 | Overfit Gap: +0.0342
+                    precision    recall  f1-score   support
+
+   Cystic Fibrosis       0.94      0.96      0.95        49
+        Hemophilia       0.97      0.89      0.93        37
+Sickle Cell Anemia       0.97      0.91      0.94        34
+       Thalassemia       0.91      1.00      0.95        39
+
+          accuracy                           0.94       159
+         macro avg       0.95      0.94      0.94       159
+      weighted avg       0.95      0.94      0.94       159
+
+--- Gradient Boosting (scikit-learn) ---
+Accuracy: 0.9497 | Precision(W): 0.9513 | Recall(W): 0.9497 | F1(W): 0.9495 | Macro-F1: 0.9488 | ROC-AUC: 0.9764 | CV Macro-F1: 0.9626 | Train Macro-F1: 1.0000 | Overfit Gap: +0.0512
+                    precision    recall  f1-score   support
+
+   Cystic Fibrosis       0.96      0.96      0.96        49
+        Hemophilia       0.97      0.89      0.93        37
+Sickle Cell Anemia       0.97      0.94      0.96        34
+       Thalassemia       0.91      1.00      0.95        39
+
+          accuracy                           0.95       159
+         macro avg       0.95      0.95      0.95       159
+      weighted avg       0.95      0.95      0.95       159
+
+--- XGBoost (xgboost) ---
+Accuracy: 0.9497 | Precision(W): 0.9507 | Recall(W): 0.9497 | F1(W): 0.9495 | Macro-F1: 0.9491 | ROC-AUC: 0.9831 | CV Macro-F1: 0.9610 | Train Macro-F1: 1.0000 | Overfit Gap: +0.0509
+                    precision    recall  f1-score   support
+
+   Cystic Fibrosis       0.94      0.96      0.95        49
+        Hemophilia       0.97      0.92      0.94        37
+Sickle Cell Anemia       0.97      0.91      0.94        34
+       Thalassemia       0.93      1.00      0.96        39
+
+          accuracy                           0.95       159
+         macro avg       0.95      0.95      0.95       159
+      weighted avg       0.95      0.95      0.95       159
+
+--- Artificial Neural Network (ANN) (tensorflow-keras) ---
+Accuracy: 0.9434 | Precision(W): 0.9445 | Recall(W): 0.9434 | F1(W): 0.9434 | Macro-F1: 0.9421 | ROC-AUC: 0.9806 | CV Macro-F1: 0.9640 | Train Macro-F1: 0.9717 | Overfit Gap: +0.0297
+                    precision    recall  f1-score   support
+
+   Cystic Fibrosis       0.96      0.96      0.96        49
+        Hemophilia       0.94      0.92      0.93        37
+Sickle Cell Anemia       0.97      0.91      0.94        34
+       Thalassemia       0.90      0.97      0.94        39
+
+          accuracy                           0.94       159
+         macro avg       0.94      0.94      0.94       159
+      weighted avg       0.94      0.94      0.94       159
+
+=== Complete End-to-End Hierarchical Evaluation (n=200 held-out test records) ===
+End-to-End Accuracy: 0.9350 | Macro-F1: 0.9338 | Weighted-F1: 0.9348

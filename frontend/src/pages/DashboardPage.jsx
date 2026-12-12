@@ -194,6 +194,7 @@ export default function DashboardPage() {
                 <tr>
                   <th className="px-6 py-3">Patient Ref</th>
                   <th className="px-6 py-3">Predicted Disorder</th>
+                  <th className="px-6 py-3">Predicted Disease</th>
                   <th className="px-6 py-3">Confidence</th>
                   <th className="px-6 py-3">Date</th>
                   <th className="px-6 py-3 text-right">Details</th>
@@ -207,6 +208,9 @@ export default function DashboardPage() {
                     </td>
                     <td className="px-6 py-3.5">
                       <PredictionBadge disorder={item.predicted_disorder} />
+                    </td>
+                    <td className="px-6 py-3.5 font-semibold text-[#0F766E]">
+                      {item.predicted_disease || '—'}
                     </td>
                     <td className="px-6 py-3.5 font-medium">
                       {formatPercent(item.confidence_score, 1)}

@@ -49,9 +49,22 @@ def get_dashboard_stats(
         .all()
     )
     meta = ml_service.metadata
+    d_meta = ml_service.disease_metadata
     predictions_by_category = {cls_name: 0 for cls_name in meta["class_names"]}
     for category, count in category_rows:
         predictions_by_category[category] = int(count)
+
+    disease_rows = (
+        db.query(Prediction.predicted_disease, func.count(Prediction.id))
+        .filter(Prediction.user_id == current_user.id, Prediction.predicted_disease.isnot(None))
+        .group_by(Prediction.predicted_disease)
+        .all()
+    )
+    all_diseases = list(d_meta["class_names"]) + [d_meta["multifactorial_fallback_label"]]
+    predictions_by_disease = {name: 0 for name in all_diseases}
+    for disease_name, count in disease_rows:
+        if disease_name:
+            predictions_by_disease[disease_name] = int(count)
 
     recent_rows = (
         db.query(Prediction, Patient.patient_reference)
@@ -63,9 +76,16 @@ def get_dashboard_stats(
     )
 
     best = meta["best_model"]
+    d_best = d_meta["best_model"]
     threshold = float(meta.get("confidence_threshold", 0.80))
     recent_predictions = [
-        _to_prediction_response(pred, patient_ref, best["model_name"], threshold)
+        _to_prediction_response(
+            pred,
+            patient_ref,
+            best["model_name"],
+            threshold,
+            disease_model_name=d_best["model_name"],
+        )
         for pred, patient_ref in recent_rows
     ]
 
@@ -73,6 +93,7 @@ def get_dashboard_stats(
         total_patients=int(total_patients),
         total_predictions=int(total_predictions),
         predictions_by_category=predictions_by_category,
+        predictions_by_disease=predictions_by_disease,
         best_model_name=best["model_name"],
         best_model_accuracy=float(best["accuracy"]),
         best_model_macro_f1=float(best["macro_f1"]),

@@ -1,10 +1,12 @@
 """Preprocessing pipeline definitions for AGDPM (leakage-free)."""
 
-from typing import Dict, List
+from typing import List
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+
+from .config import CLASS_NAMES, INDEX_TO_LABEL, LABEL_TO_INDEX, SINGLE_GENE_DISEASES
 
 
 BINARY_FEATURES: List[str] = ["Gender", "Family_History", "p53_Mutation"]
@@ -19,14 +21,6 @@ CONTINUOUS_FEATURES: List[str] = [
     "Sickled_RBC_Percent",
     "IL6_Level",
 ]
-
-# Alphabetical ordering matches LabelEncoder: 0 -> Multifactorial, 1 -> Single gene
-CLASS_NAMES: List[str] = [
-    "Multifactorial genetic disorder",
-    "Single gene inherited disease",
-]
-LABEL_TO_INDEX: Dict[str, int] = {name: idx for idx, name in enumerate(CLASS_NAMES)}
-INDEX_TO_LABEL: Dict[int, str] = {idx: name for idx, name in enumerate(CLASS_NAMES)}
 
 
 def build_preprocessor(scale_continuous: bool = True) -> ColumnTransformer:

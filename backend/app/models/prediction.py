@@ -1,7 +1,7 @@
 """Prediction ORM model."""
 
 from datetime import datetime, timezone
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from sqlalchemy import JSON, DateTime, Float, ForeignKey, Index, Integer, String
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -27,6 +27,15 @@ class Prediction(Base):
     confidence_score: Mapped[float] = mapped_column(Float, nullable=False)
     class_probabilities: Mapped[Dict[str, float]] = mapped_column(JSONType, nullable=False)
     model_version: Mapped[str] = mapped_column(String(50), nullable=False)
+
+    # Hierarchical Stage 2 disease prediction columns (nullable to preserve legacy rows)
+    predicted_disease: Mapped[Optional[str]] = mapped_column(String(120), nullable=True, index=True)
+    disease_confidence: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    disease_probabilities: Mapped[Optional[Dict[str, float]]] = mapped_column(JSONType, nullable=True)
+    disease_model_version: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
+    disease_prediction_basis: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    shap_explanations: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSONType, nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),

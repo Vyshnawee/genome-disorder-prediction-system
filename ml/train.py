@@ -1,12 +1,11 @@
-"""End-to-end AGDPM training script: ingestion, validation, CV tuning, evaluation, serialization."""
+"""End-to-end Stage 1 AGDPM training script: ingestion, validation, CV tuning, evaluation, serialization."""
 
 from datetime import datetime, timezone
+import importlib.util
 import json
 import os
 from pathlib import Path
 import sys
-import joblib
-import numpy as np
 from sklearn.model_selection import train_test_split
 
 # Ensure ml/ is importable and Keras uses a workspace-local cache directory
@@ -15,11 +14,19 @@ os.environ.setdefault("KERAS_HOME", str(ML_ROOT / ".keras"))
 (ML_ROOT / ".keras").mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ML_ROOT))
 
-from src.data_ingestion import FEATURE_COLUMNS, TARGET_COLUMN, load_raw_dataset, split_features_and_target
-from src.data_validation import validate_dataset
-from src.model_evaluation import evaluate_predictions, save_evaluation_plots, select_best_model
-from src.model_trainer import RANDOM_STATE, train_ann_model, train_classical_models
-from src.preprocessing import CLASS_NAMES, LABEL_TO_INDEX
+from src.config import CLASS_NAMES, LABEL_TO_INDEX, TARGET_COLUMN  # noqa: E402
+from src.data_ingestion import FEATURE_COLUMNS, load_raw_dataset, split_features_and_target  # noqa: E402
+from src.data_validation import validate_dataset  # noqa: E402
+from src.model_evaluation import (  # noqa: E402
+    evaluate_ann_bundle,
+    evaluate_classical_models_loop,
+    save_evaluation_plots,
+    save_stage_artifacts,
+    select_best_model,
+    write_stage_metadata_and_reports,
+)
+from src.model_trainer import RANDOM_STATE, train_ann_model, train_classical_models  # noqa: E402
+from src.shap_explainer import save_stage_shap_artifacts  # noqa: E402
 
 
 MODEL_VERSION = "1.0.0"
@@ -55,67 +62,63 @@ def main() -> None:
 
     print("[AGDPM ML] Training & tuning 5 classical ML models (5-fold Stratified CV)...")
     classical_results = train_classical_models(X_train, y_train, cv_splits=5)
-
-    all_metrics = []
-    for name, bundle in classical_results.items():
-        pipe = bundle["model"]
-        y_prob = pipe.predict_proba(X_test)[:, 1]
-        y_pred = pipe.predict(X_test)
-        metrics = evaluate_predictions(
-            model_name=name,
-            y_true=y_test,
-            y_pred=y_pred,
-            y_prob_pos=y_prob,
-            cv_macro_f1=bundle["cv_macro_f1"],
-            best_params=bundle["best_params"],
-            framework=bundle["framework"],
-        )
-        all_metrics.append(metrics)
-        print(
-            f"  - {name:20s} | Acc={metrics['accuracy']:.4f} | "
-            f"Macro-F1={metrics['macro_f1']:.4f} | ROC-AUC={metrics['roc_auc']:.4f}"
-        )
-
-    print("[AGDPM ML] Training & cross-validating TensorFlow/Keras ANN...")
-    ann_model, ann_preprocessor, ann_info = train_ann_model(X_train, y_train, cv_splits=5)
-    X_test_ann = ann_preprocessor.transform(X_test)
-    ann_prob = ann_model.predict(X_test_ann, verbose=0).ravel()
-    ann_pred = (ann_prob >= 0.5).astype(int)
-    ann_metrics = evaluate_predictions(
-        model_name="Artificial Neural Network (ANN)",
-        y_true=y_test,
-        y_pred=ann_pred,
-        y_prob_pos=ann_prob,
-        cv_macro_f1=ann_info["cv_macro_f1"],
-        best_params=ann_info["best_params"],
-        framework=ann_info["framework"],
+    all_metrics = evaluate_classical_models_loop(
+        classical_results=classical_results,
+        X_train=X_train,
+        y_train=y_train,
+        X_test=X_test,
+        y_test=y_test,
     )
-    all_metrics.append(ann_metrics)
-    print(
-        f"  - {'ANN (Keras)':20s} | Acc={ann_metrics['accuracy']:.4f} | "
-        f"Macro-F1={ann_metrics['macro_f1']:.4f} | ROC-AUC={ann_metrics['roc_auc']:.4f}"
-    )
+
+    ann_model = None
+    ann_preprocessor = None
+    if importlib.util.find_spec("tensorflow") is not None:
+        print("[AGDPM ML] Training & cross-validating TensorFlow/Keras ANN...")
+        ann_model, ann_preprocessor, ann_info = train_ann_model(X_train, y_train, cv_splits=5)
+        ann_metrics = evaluate_ann_bundle(
+            ann_model=ann_model,
+            ann_preprocessor=ann_preprocessor,
+            ann_info=ann_info,
+            X_train=X_train,
+            y_train=y_train,
+            X_test=X_test,
+            y_test=y_test,
+        )
+        all_metrics.append(ann_metrics)
+    else:
+        print("[AGDPM ML] TensorFlow not found in this Python env; skipping Keras ANN training.")
 
     best_metrics = select_best_model(all_metrics)
     best_name = best_metrics["model_name"]
-    print(f"\n[AGDPM ML] Selected Best Model: {best_name} (Macro-F1={best_metrics['macro_f1']:.4f})")
+    print(
+        f"\n[AGDPM ML] Selected Best Model (by CV Macro-F1): {best_name} "
+        f"(CV-F1={best_metrics['cv_macro_f1']:.4f}, Test Macro-F1={best_metrics['macro_f1']:.4f})"
+    )
 
-    # Always serialize the ANN + its preprocessor, and serialize best classical/overall pipeline
-    ann_model.save(artifacts_dir / "ann_model.keras")
-    joblib.dump(ann_preprocessor, artifacts_dir / "ann_preprocessor.joblib")
-
-    if best_name == "Artificial Neural Network (ANN)":
-        # Also save best classical model for reference
-        best_classical = select_best_model([m for m in all_metrics if m["framework"] != "tensorflow-keras"])
-        joblib.dump(
-            classical_results[best_classical["model_name"]]["model"],
-            artifacts_dir / "best_classical_model.joblib",
-        )
-        joblib.dump(ann_preprocessor, artifacts_dir / "preprocessor.joblib")
+    save_stage_artifacts(
+        artifacts_dir=artifacts_dir,
+        prefix="",
+        best_name=best_name,
+        all_metrics=all_metrics,
+        classical_results=classical_results,
+        ann_model=ann_model,
+        ann_preprocessor=ann_preprocessor,
+    )
+    if best_name == "Artificial Neural Network (ANN)" and ann_model is not None:
+        s1_est, s1_prep = ann_model, ann_preprocessor
     else:
-        best_pipeline = classical_results[best_name]["model"]
-        joblib.dump(best_pipeline, artifacts_dir / "best_model.joblib")
-        joblib.dump(best_pipeline.named_steps["preprocessor"], artifacts_dir / "preprocessor.joblib")
+        s1_pipe = classical_results[best_name]["model"]
+        s1_est, s1_prep = s1_pipe.named_steps["classifier"], s1_pipe.named_steps["preprocessor"]
+    save_stage_shap_artifacts(
+        artifacts_dir=artifacts_dir,
+        stage_key="stage1",
+        background_filename="shap_background.joblib",
+        X_train_df=X_train,
+        y_train=y_train,
+        estimator=s1_est,
+        preprocessor=s1_prep,
+        framework=best_metrics["framework"],
+    )
 
     training_date = datetime.now(timezone.utc).isoformat()
     metadata = {
@@ -136,26 +139,16 @@ def main() -> None:
         "models": all_metrics,
     }
 
-    with open(artifacts_dir / "model_metadata.json", "w", encoding="utf-8") as f:
-        json.dump(metadata, f, indent=2)
-
-    with open(reports_dir / "model_comparison.json", "w", encoding="utf-8") as f:
-        json.dump(all_metrics, f, indent=2)
-
-    with open(reports_dir / "evaluation_report.txt", "w", encoding="utf-8") as f:
-        f.write(f"AGDPM Model Evaluation Report ({training_date})\n")
-        f.write("=" * 64 + "\n")
-        f.write(f"Best Model: {best_name}\n\n")
-        for m in all_metrics:
-            f.write(f"--- {m['model_name']} ({m['framework']}) ---\n")
-            f.write(
-                f"Accuracy: {m['accuracy']:.4f} | Precision(W): {m['precision']:.4f} | "
-                f"Recall(W): {m['recall']:.4f} | F1(W): {m['weighted_f1']:.4f} | "
-                f"Macro-F1: {m['macro_f1']:.4f} | ROC-AUC: {m['roc_auc']:.4f} | "
-                f"CV Macro-F1: {m['cv_macro_f1']:.4f}\n"
-            )
-            f.write(m["classification_report_text"] + "\n")
-
+    write_stage_metadata_and_reports(
+        artifacts_dir=artifacts_dir,
+        reports_dir=reports_dir,
+        metadata=metadata,
+        all_metrics=all_metrics,
+        metadata_filename="model_metadata.json",
+        comparison_filename="model_comparison.json",
+        report_filename="evaluation_report.txt",
+        report_header=f"AGDPM Model Evaluation Report ({training_date})",
+    )
     save_evaluation_plots(all_metrics, best_metrics, reports_dir)
     print(f"[AGDPM ML] Artifacts saved to {artifacts_dir}")
     print(f"[AGDPM ML] Reports saved to {reports_dir}")

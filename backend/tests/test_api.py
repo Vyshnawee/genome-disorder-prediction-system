@@ -60,7 +60,12 @@ def test_health_and_public_model_info(client):
 
     features = client.get("/api/model/features")
     assert features.status_code == 200
-    assert features.json()["feature_count"] == 12
+    feat_body = features.json()
+    assert feat_body["feature_count"] == 12
+    by_name = {f["name"]: f for f in feat_body["features"]}
+    assert [o["label"] for o in by_name["Gender"]["options"]] == ["Female", "Male"]
+    assert [o["label"] for o in by_name["Family_History"]["options"]] == ["No", "Yes"]
+    assert [o["label"] for o in by_name["p53_Mutation"]["options"]] == ["Absent", "Present"]
 
 
 def test_auth_flow_and_profile_update(client):

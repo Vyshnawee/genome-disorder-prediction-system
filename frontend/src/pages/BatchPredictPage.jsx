@@ -57,20 +57,26 @@ export default function BatchPredictPage() {
     const headers = [
       'row_number',
       'patient_reference',
-      'predicted_disorder',
-      'confidence_score',
+      'genetic_disorder_classification',
+      'classification_confidence',
+      'predicted_disease',
+      'disease_confidence',
       'low_confidence',
       'prob_multifactorial',
       'prob_single_gene',
+      'disease_probabilities',
     ]
     const rows = result.predictions.map((item) => [
       item.row_number,
       item.patient_reference,
-      `"${item.predicted_disorder}"`,
-      item.confidence_score,
+      `"${item.genetic_disorder_classification || item.predicted_disorder}"`,
+      item.classification_confidence ?? item.confidence_score,
+      `"${item.predicted_disease || ''}"`,
+      item.disease_confidence ?? '',
       item.low_confidence,
       item.class_probabilities?.['Multifactorial genetic disorder'] ?? '',
       item.class_probabilities?.['Single gene inherited disease'] ?? '',
+      `"${JSON.stringify(item.disease_probabilities || {}).replace(/"/g, '""')}"`,
     ])
     const csvText = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n')
     const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' })
@@ -201,8 +207,10 @@ export default function BatchPredictPage() {
                     <tr>
                       <th className="px-6 py-3">Row</th>
                       <th className="px-6 py-3">Patient Ref</th>
-                      <th className="px-6 py-3">Predicted Disorder</th>
-                      <th className="px-6 py-3">Confidence</th>
+                      <th className="px-6 py-3">Genetic Classification</th>
+                      <th className="px-6 py-3">Class Conf.</th>
+                      <th className="px-6 py-3">Predicted Disease</th>
+                      <th className="px-6 py-3">Disease Conf.</th>
                       <th className="px-6 py-3">Status</th>
                     </tr>
                   </thead>
@@ -212,10 +220,18 @@ export default function BatchPredictPage() {
                         <td className="px-6 py-3 text-slate-500">{item.row_number}</td>
                         <td className="px-6 py-3 font-semibold text-[#102A43]">{item.patient_reference}</td>
                         <td className="px-6 py-3">
-                          <PredictionBadge disorder={item.predicted_disorder} />
+                          <PredictionBadge disorder={item.genetic_disorder_classification || item.predicted_disorder} />
                         </td>
                         <td className="px-6 py-3 font-medium">
-                          {formatPercent(item.confidence_score, 2)}
+                          {formatPercent(item.classification_confidence ?? item.confidence_score, 2)}
+                        </td>
+                        <td className="px-6 py-3 font-semibold text-[#0F766E]">
+                          {item.predicted_disease || '—'}
+                        </td>
+                        <td className="px-6 py-3 font-medium">
+                          {item.disease_confidence !== null && item.disease_confidence !== undefined
+                            ? formatPercent(item.disease_confidence, 2)
+                            : '—'}
                         </td>
                         <td className="px-6 py-3 text-xs">
                           {item.low_confidence ? (

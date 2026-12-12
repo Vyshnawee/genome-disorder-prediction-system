@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { Award, Calendar, Database } from 'lucide-react'
+import { Award, Calendar, Database, GitBranch } from 'lucide-react'
 import { toast } from 'sonner'
 import LoadingSpinner from '../components/LoadingSpinner'
 import StatCard from '../components/StatCard'
@@ -18,6 +18,7 @@ import { extractApiError, formatDateTime, formatPercent } from '../utils/formatt
 
 export default function ModelPerformancePage() {
   const [metricsData, setMetricsData] = useState(null)
+  const [stage, setStage] = useState('stage1')
   const [selectedModelName, setSelectedModelName] = useState('')
   const [loading, setLoading] = useState(true)
 
@@ -32,13 +33,40 @@ export default function ModelPerformancePage() {
       .finally(() => setLoading(false))
   }, [])
 
+  const handleStageChange = (nextStage) => {
+    setStage(nextStage)
+    if (!metricsData) return
+    if (nextStage === 'stage2' && metricsData.disease_best_model) {
+      setSelectedModelName(metricsData.disease_best_model.model_name)
+    } else {
+      setSelectedModelName(metricsData.best_model.model_name)
+    }
+  }
+
   if (loading) {
     return <LoadingSpinner label="Loading evaluated model metrics..." />
   }
 
   if (!metricsData) return null
 
-  const { best_model: best, models, training_date: trainingDate, dataset_size: datasetSize } = metricsData
+  const isStage2 = stage === 'stage2' && Boolean(metricsData.disease_best_model)
+  const best = isStage2 ? metricsData.disease_best_model : metricsData.best_model
+  const models = isStage2 ? metricsData.disease_models || [] : metricsData.models
+  const trainingDate = isStage2
+    ? metricsData.disease_training_date || metricsData.training_date
+    : metricsData.training_date
+  const datasetSize = isStage2
+    ? metricsData.disease_dataset_size || 795
+    : metricsData.dataset_size
+  const classLabels = isStage2
+    ? metricsData.disease_classes || [
+        'Cystic Fibrosis',
+        'Hemophilia',
+        'Sickle Cell Anemia',
+        'Thalassemia',
+      ]
+    : ['Multifactorial genetic disorder', 'Single gene inherited disease']
+
   const inspectedModel = models.find((m) => m.model_name === selectedModelName) || best
 
   const chartData = models.map((m) => ({
@@ -49,24 +77,55 @@ export default function ModelPerformancePage() {
     'Macro F1': Number((m.macro_f1 * 100).toFixed(2)),
   }))
 
-  const cm = inspectedModel.confusion_matrix || [
-    [0, 0],
-    [0, 0],
-  ]
+  const cm = inspectedModel.confusion_matrix || []
+  const hierarchical = metricsData.hierarchical_evaluation
+  const stageGlobalShap = isStage2
+    ? metricsData.global_shap_importance?.stage2
+    : metricsData.global_shap_importance?.stage1
+  const globalShapChartData = (stageGlobalShap?.features || []).map((f) => ({
+    name: f.label,
+    importance: f.importance_percent,
+    meanAbsShap: f.mean_abs_shap,
+  }))
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-[#102A43]">Model Performance &amp; Evaluation</h2>
-        <p className="text-sm text-slate-500 mt-0.5">
-          Real held-out stratified test metrics across all 5 classical ML models and the Keras ANN.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold text-[#102A43]">Model Performance &amp; Evaluation</h2>
+          <p className="text-sm text-slate-500 mt-0.5">
+            Real held-out stratified test metrics across Stage 1 classification and Stage 2 specific disease prediction.
+          </p>
+        </div>
+
+        {metricsData.disease_best_model && (
+          <div className="inline-flex rounded-xl bg-white border border-slate-200 p-1 shadow-xs">
+            <button
+              type="button"
+              onClick={() => handleStageChange('stage1')}
+              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                !isStage2 ? 'bg-[#102A43] text-white' : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              Stage 1: Genetic Class
+            </button>
+            <button
+              type="button"
+              onClick={() => handleStageChange('stage2')}
+              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                isStage2 ? 'bg-[#0D9488] text-white' : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              Stage 2: Specific Disease
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Best Model Summary */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      {/* Best Model Summary + End-to-End Hierarchical Banner */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <StatCard
-          title="Selected Best Model"
+          title={isStage2 ? 'Stage 2 Best Model' : 'Stage 1 Best Model'}
           value={best.model_name}
           subtitle={`Accuracy ${formatPercent(best.accuracy, 2)} · Macro F1 ${formatPercent(best.macro_f1, 2)}`}
           icon={Award}
@@ -80,12 +139,25 @@ export default function ModelPerformancePage() {
           accent="navy"
         />
         <StatCard
-          title="Dataset Cohort Size"
+          title={isStage2 ? 'Single-Gene Cohort' : 'Dataset Cohort Size'}
           value={`${datasetSize} Records`}
-          subtitle="80% Train (5-fold CV) / 20% Test"
+          subtitle={
+            isStage2
+              ? `${metricsData.disease_train_size} Train / ${metricsData.disease_test_size} Test (4 diseases)`
+              : '80% Train (5-fold CV) / 20% Test'
+          }
           icon={Database}
           accent="sky"
         />
+        {hierarchical && (
+          <StatCard
+            title="Hierarchical End-to-End"
+            value={formatPercent(hierarchical.end_to_end_accuracy, 2)}
+            subtitle={`Macro F1 ${formatPercent(hierarchical.end_to_end_macro_f1, 2)} (n=${hierarchical.held_out_test_size})`}
+            icon={GitBranch}
+            accent="teal"
+          />
+        )}
       </div>
 
       {/* Charts: Accuracy/F1 and Precision/Recall */}
@@ -130,7 +202,9 @@ export default function ModelPerformancePage() {
       {/* Model Comparison Table */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200">
-          <h3 className="text-base font-bold text-[#102A43]">Model Evaluation Comparison Table</h3>
+          <h3 className="text-base font-bold text-[#102A43]">
+            {isStage2 ? 'Stage 2 Disease Model Evaluation Table' : 'Stage 1 Classification Evaluation Table'}
+          </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
@@ -210,29 +284,33 @@ export default function ModelPerformancePage() {
               <thead>
                 <tr>
                   <th className="p-2" />
-                  <th className="p-2 font-semibold text-slate-500">Pred: Multifactorial</th>
-                  <th className="p-2 font-semibold text-slate-500">Pred: Single Gene</th>
+                  {classLabels.map((lbl) => (
+                    <th key={lbl} className="p-2 font-semibold text-slate-500">
+                      Pred: {lbl.replace(' genetic disorder', '').replace(' inherited disease', '')}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td className="p-2 font-semibold text-slate-500 text-right">Actual: Multifactorial</td>
-                  <td className="p-5 bg-teal-50 border border-slate-200 font-bold text-lg text-[#0F766E]">
-                    {cm[0]?.[0] ?? 0}
-                  </td>
-                  <td className="p-5 bg-rose-50/70 border border-slate-200 font-semibold text-lg text-rose-700">
-                    {cm[0]?.[1] ?? 0}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-2 font-semibold text-slate-500 text-right">Actual: Single Gene</td>
-                  <td className="p-5 bg-rose-50/70 border border-slate-200 font-semibold text-lg text-rose-700">
-                    {cm[1]?.[0] ?? 0}
-                  </td>
-                  <td className="p-5 bg-sky-50 border border-slate-200 font-bold text-lg text-[#102A43]">
-                    {cm[1]?.[1] ?? 0}
-                  </td>
-                </tr>
+                {classLabels.map((rowLbl, rIdx) => (
+                  <tr key={rowLbl}>
+                    <td className="p-2 font-semibold text-slate-500 text-right">
+                      Actual: {rowLbl.replace(' genetic disorder', '').replace(' inherited disease', '')}
+                    </td>
+                    {classLabels.map((_, cIdx) => (
+                      <td
+                        key={`${rIdx}-${cIdx}`}
+                        className={`p-3 border border-slate-200 font-bold text-base ${
+                          rIdx === cIdx
+                            ? 'bg-teal-50 text-[#0F766E]'
+                            : 'bg-rose-50/50 text-rose-700 font-semibold'
+                        }`}
+                      >
+                        {cm[rIdx]?.[cIdx] ?? 0}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -253,12 +331,7 @@ export default function ModelPerformancePage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {[
-                  'Multifactorial genetic disorder',
-                  'Single gene inherited disease',
-                  'macro avg',
-                  'weighted avg',
-                ].map((key) => {
+                {[...classLabels, 'macro avg', 'weighted avg'].map((key) => {
                   const row = inspectedModel.classification_report?.[key]
                   if (!row) return null
                   return (
@@ -276,6 +349,36 @@ export default function ModelPerformancePage() {
           </div>
         </div>
       </div>
+
+      {/* Global SHAP Feature Importance */}
+      {stageGlobalShap && globalShapChartData.length > 0 && (
+        <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 className="text-base font-bold text-[#102A43]">
+                Global SHAP Feature Importance ({isStage2 ? 'Stage 2 Specific Disease' : 'Stage 1 Genetic Classification'})
+              </h3>
+              <p className="text-xs text-slate-400">
+                Mean |SHAP| share (%) computed via {stageGlobalShap.explainer_type} on {stageGlobalShap.sample_size} preprocessed training background samples
+              </p>
+            </div>
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-[#0F766E] border border-teal-200 self-start">
+              {stageGlobalShap.explainer_type}
+            </span>
+          </div>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={globalShapChartData} layout="vertical" margin={{ left: 10, right: 24 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <XAxis type="number" unit="%" tick={{ fontSize: 11 }} />
+                <YAxis type="category" dataKey="name" width={150} tick={{ fontSize: 11 }} />
+                <Tooltip formatter={(val) => [`${val}%`, 'Mean |SHAP| Share']} />
+                <Bar dataKey="importance" fill={isStage2 ? '#0D9488' : '#102A43'} radius={[0, 6, 6, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -1,0 +1,33 @@
+{
+  "total_single_gene_records": 795,
+  "duplicate_rows": 0,
+  "feature_count": 12,
+  "features": [
+    "Age",
+    "Gender",
+    "Family_History",
+    "Hemoglobin",
+    "Fetal_Hemoglobin",
+    "RDW_CV",
+    "Serum_Ferritin",
+    "BRCA1_Expression",
+    "p53_Mutation",
+    "Sweat_Chloride",
+    "Sickled_RBC_Percent",
+    "IL6_Level"
+  ],
+  "excluded_leakage_columns": [
+    "Disease",
+    "Disease_Subclass",
+    "Genetic_Disorder_Classification"
+  ],
+  "target_column": "Disease_Subclass",
+  "class_distribution": {
+    "Sickle Cell Anemia": 204,
+    "Cystic Fibrosis": 199,
+    "Thalassemia": 196,
+    "Hemophilia": 196
+  },
+  "imbalance_ratio": 1.0408,
+  "is_balanced": true
+}

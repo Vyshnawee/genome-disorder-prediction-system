@@ -20,6 +20,7 @@ class DashboardStatsResponse(BaseModel):
     total_patients: int
     total_predictions: int
     predictions_by_category: Dict[str, int]
+    predictions_by_disease: Dict[str, int] = {}
     best_model_name: str
     best_model_accuracy: float
     best_model_macro_f1: float

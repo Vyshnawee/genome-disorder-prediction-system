@@ -78,7 +78,7 @@ export default function HistoryPage() {
       {/* Filters */}
       <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
         <div>
-          <label className="block text-xs font-semibold text-slate-500 mb-1">Search Ref / Disorder</label>
+          <label className="block text-xs font-semibold text-slate-500 mb-1">Search Ref / Disorder / Disease</label>
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
@@ -88,7 +88,7 @@ export default function HistoryPage() {
                 setSearch(e.target.value)
                 setPage(1)
               }}
-              placeholder="PT-..."
+              placeholder="PT-... or disease"
               className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
             />
           </div>
@@ -164,6 +164,7 @@ export default function HistoryPage() {
                   <th className="px-6 py-3.5">ID</th>
                   <th className="px-6 py-3.5">Patient Reference</th>
                   <th className="px-6 py-3.5">Predicted Category</th>
+                  <th className="px-6 py-3.5">Predicted Disease</th>
                   <th className="px-6 py-3.5">Confidence</th>
                   <th className="px-6 py-3.5">Model</th>
                   <th className="px-6 py-3.5">Timestamp</th>
@@ -180,6 +181,9 @@ export default function HistoryPage() {
                     <td className="px-6 py-3.5">
                       <PredictionBadge disorder={item.predicted_disorder} />
                     </td>
+                    <td className="px-6 py-3.5 font-semibold text-[#0F766E]">
+                      {item.predicted_disease || '—'}
+                    </td>
                     <td className="px-6 py-3.5">
                       <span
                         className={`font-semibold ${
@@ -188,6 +192,11 @@ export default function HistoryPage() {
                       >
                         {formatPercent(item.confidence_score, 1)}
                       </span>
+                      {item.disease_confidence !== null && item.disease_confidence !== undefined && (
+                        <span className="block text-[11px] text-slate-400">
+                          Disease: {formatPercent(item.disease_confidence, 1)}
+                        </span>
+                      )}
                     </td>
                     <td className="px-6 py-3.5 text-xs text-slate-500">
                       {item.model_name} v{item.model_version}

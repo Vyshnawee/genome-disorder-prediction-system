@@ -4,9 +4,17 @@ from pathlib import Path
 from typing import Tuple
 import pandas as pd
 
+from .config import (
+    DISEASE_CODE_COLUMN,
+    DISEASE_CODE_TO_LABEL,
+    DISEASE_TARGET_COLUMN,
+    LEAKAGE_COLUMNS,
+    MULTIFACTORIAL_CLASS,
+    MULTIFACTORIAL_DISEASE_LABEL,
+    SINGLE_GENE_CLASS,
+    TARGET_COLUMN,
+)
 
-TARGET_COLUMN = "Genetic_Disorder_Classification"
-LEAKAGE_COLUMNS = ["Disease", "Disease_Subclass", "Disorder Subclass", "Combined_class"]
 FEATURE_COLUMNS = [
     "Age",
     "Gender",
@@ -34,13 +42,39 @@ def load_raw_dataset(data_path: Path | str) -> pd.DataFrame:
     return df
 
 
+def _extract_feature_matrix(df: pd.DataFrame) -> pd.DataFrame:
+    """Select strictly the 12 authorized input features, ensuring target-derived columns never enter X."""
+    missing = [col for col in FEATURE_COLUMNS if col not in df.columns]
+    if missing:
+        raise ValueError(f"Dataset is missing required feature columns: {missing}")
+    feature_set = set(FEATURE_COLUMNS)
+    overlap = feature_set.intersection(LEAKAGE_COLUMNS)
+    if overlap:
+        raise ValueError(f"Leakage columns detected in feature list: {sorted(overlap)}")
+    return df[FEATURE_COLUMNS].copy()
+
+
 def split_features_and_target(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
-    """Extract the 12 authorized input features and target column, excluding leakage columns."""
-    missing = [col for col in FEATURE_COLUMNS + [TARGET_COLUMN] if col not in df.columns]
+    """Extract the 12 authorized input features and Stage 1 target column, excluding leakage columns."""
+    if TARGET_COLUMN not in df.columns:
+        raise ValueError(f"Dataset is missing required target column: {[TARGET_COLUMN]}")
+
+    X = _extract_feature_matrix(df)
+    y = df[TARGET_COLUMN].astype(str).str.strip().copy()
+    return X, y
+
+
+def split_single_gene_features_and_target(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
+    """Filter to single-gene records and extract the 12 input features and Disease_Subclass target."""
+    missing = [col for col in (TARGET_COLUMN, DISEASE_TARGET_COLUMN) if col not in df.columns]
     if missing:
         raise ValueError(f"Dataset is missing required columns: {missing}")
 
-    # Explicitly select only the 12 authorized input features to prevent target leakage
-    X = df[FEATURE_COLUMNS].copy()
-    y = df[TARGET_COLUMN].astype(str).str.strip().copy()
+    sg_mask = df[TARGET_COLUMN].astype(str).str.strip() == SINGLE_GENE_CLASS
+    df_sg = df.loc[sg_mask].copy()
+    if df_sg.empty:
+        raise ValueError(f"No records found for classification '{SINGLE_GENE_CLASS}'.")
+
+    X = _extract_feature_matrix(df_sg)
+    y = df_sg[DISEASE_TARGET_COLUMN].astype(str).str.strip().copy()
     return X, y

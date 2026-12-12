@@ -58,20 +58,56 @@ class PredictionInput(BaseModel):
         }
 
 
+class ShapFeatureContribution(BaseModel):
+    feature: str
+    label: str
+    raw_value: Any
+    shap_value: float
+    abs_shap: float
+    direction: Literal["positive", "negative"]
+
+
+class StageShapExplanation(BaseModel):
+    stage: str
+    explainer_type: str
+    model_name: str
+    explained_class: str
+    base_value: float
+    unit: str
+    features: List[ShapFeatureContribution]
+
+
+class ShapExplanationBundle(BaseModel):
+    stage1: Optional[StageShapExplanation] = None
+    stage2: Optional[StageShapExplanation] = None
+
+
 class PredictionResponse(BaseModel):
     id: int
     patient_id: int
     patient_reference: str
     input_features: Dict[str, Any]
+    # Stage 1 fields (backward compatible + canonical hierarchical names)
     predicted_disorder: str
+    genetic_disorder_classification: str
     confidence_score: float
+    classification_confidence: float
     confidence_threshold: float
     low_confidence: bool
     warning_message: Optional[str] = None
     disclaimer: str
     class_probabilities: Dict[str, float]
+    classification_probabilities: Dict[str, float]
     model_name: str
     model_version: str
+    # Stage 2 specific disease fields
+    predicted_disease: Optional[str] = None
+    disease_confidence: Optional[float] = None
+    disease_probabilities: Optional[Dict[str, float]] = None
+    disease_model_name: Optional[str] = None
+    disease_model_version: Optional[str] = None
+    disease_prediction_basis: Optional[str] = None
+    shap_explanations: Optional[ShapExplanationBundle] = None
     created_at: datetime
 
 
@@ -93,9 +129,17 @@ class BatchPredictionItem(BaseModel):
     patient_reference: str
     prediction_id: Optional[int] = None
     predicted_disorder: str
+    genetic_disorder_classification: str
+    predicted_disease: Optional[str] = None
     confidence_score: float
+    classification_confidence: float
+    disease_confidence: Optional[float] = None
     low_confidence: bool
     class_probabilities: Dict[str, float]
+    classification_probabilities: Dict[str, float]
+    disease_probabilities: Optional[Dict[str, float]] = None
+    disease_prediction_basis: Optional[str] = None
+    shap_explanations: Optional[ShapExplanationBundle] = None
     input_features: Dict[str, Any]
 
 
@@ -105,6 +149,8 @@ class BatchPredictionResponse(BaseModel):
     invalid_rows: int
     model_name: str
     model_version: str
+    disease_model_name: Optional[str] = None
+    disease_model_version: Optional[str] = None
     confidence_threshold: float
     predictions: List[BatchPredictionItem]
     errors: List[BatchRowError]
