@@ -70,7 +70,7 @@ export default function ModelPerformancePage() {
   const inspectedModel = models.find((m) => m.model_name === selectedModelName) || best
 
   const chartData = models.map((m) => ({
-    name: m.model_name.replace('Artificial Neural Network (ANN)', 'Keras ANN'),
+    name: m.model_name,
     Accuracy: Number((m.accuracy * 100).toFixed(2)),
     Precision: Number((m.precision * 100).toFixed(2)),
     Recall: Number((m.recall * 100).toFixed(2)),

@@ -26,6 +26,3 @@ Thumbs.db
 
 # Logs
 *.log
-
-# ML Keras cache
-ml/.keras/

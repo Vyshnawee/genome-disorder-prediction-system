@@ -167,7 +167,7 @@ def test_hierarchical_single_batch_history_pdf_and_metrics(client):
     assert info["multifactorial_disease_label"] == "Breast Cancer"
 
     metrics = client.get("/api/model/metrics", headers=headers).json()
-    assert len(metrics["disease_models"]) == 6
+    assert len(metrics["disease_models"]) == 5
     assert metrics["hierarchical_evaluation"]["held_out_test_size"] == 200
 
 

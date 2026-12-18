@@ -1,8 +1,8 @@
 {
-  "project": "Advanced Genetic Disorder Prediction Model Empowered with Deep Learning (AGDPM)",
+  "project": "Advanced Genetic Disorder Prediction Model (AGDPM)",
   "stage": "Stage 2 - Single-Gene Disease Subclass Classification",
   "model_version": "1.0.0",
-  "training_date": "2026-12-12T12:10:32.299245+00:00",
+  "training_date": "2026-12-18T13:28:52.722260+00:00",
   "confidence_threshold": 0.8,
   "parent_classification": "Single gene inherited disease",
   "multifactorial_fallback_label": "Breast Cancer",
@@ -52,95 +52,6 @@
     "IL6_Level"
   ],
   "best_model": {
-    "model_name": "Random Forest",
-    "framework": "scikit-learn",
-    "accuracy": 0.9434,
-    "precision": 0.9452,
-    "recall": 0.9434,
-    "f1_score": 0.9431,
-    "macro_precision": 0.9466,
-    "macro_recall": 0.9407,
-    "macro_f1": 0.9424,
-    "weighted_f1": 0.9431,
-    "roc_auc": 0.9841,
-    "cv_macro_f1": 0.9672,
-    "confusion_matrix": [
-      [
-        47,
-        1,
-        1,
-        0
-      ],
-      [
-        1,
-        33,
-        0,
-        3
-      ],
-      [
-        2,
-        0,
-        31,
-        1
-      ],
-      [
-        0,
-        0,
-        0,
-        39
-      ]
-    ],
-    "classification_report": {
-      "Cystic Fibrosis": {
-        "precision": 0.94,
-        "recall": 0.9591836734693877,
-        "f1-score": 0.9494949494949495,
-        "support": 49.0
-      },
-      "Hemophilia": {
-        "precision": 0.9705882352941176,
-        "recall": 0.8918918918918919,
-        "f1-score": 0.9295774647887324,
-        "support": 37.0
-      },
-      "Sickle Cell Anemia": {
-        "precision": 0.96875,
-        "recall": 0.9117647058823529,
-        "f1-score": 0.9393939393939394,
-        "support": 34.0
-      },
-      "Thalassemia": {
-        "precision": 0.9069767441860465,
-        "recall": 1.0,
-        "f1-score": 0.9512195121951219,
-        "support": 39.0
-      },
-      "accuracy": 0.9433962264150944,
-      "macro avg": {
-        "precision": 0.946578744870041,
-        "recall": 0.9407100678109082,
-        "f1-score": 0.9424214664681858,
-        "support": 159.0
-      },
-      "weighted avg": {
-        "precision": 0.9451657718813721,
-        "recall": 0.9433962264150944,
-        "f1-score": 0.9431231046379831,
-        "support": 159.0
-      }
-    },
-    "classification_report_text": "                    precision    recall  f1-score   support\n\n   Cystic Fibrosis       0.94      0.96      0.95        49\n        Hemophilia       0.97      0.89      0.93        37\nSickle Cell Anemia       0.97      0.91      0.94        34\n       Thalassemia       0.91      1.00      0.95        39\n\n          accuracy                           0.94       159\n         macro avg       0.95      0.94      0.94       159\n      weighted avg       0.95      0.94      0.94       159\n",
-    "best_params": {
-      "classifier__class_weight": "balanced",
-      "classifier__max_depth": "12",
-      "classifier__min_samples_split": "5",
-      "classifier__n_estimators": "100"
-    },
-    "train_accuracy": 0.9764,
-    "train_macro_f1": 0.9766,
-    "overfitting_gap": 0.0342
-  },
-  "best_classical_model": {
     "model_name": "Random Forest",
     "framework": "scikit-learn",
     "accuracy": 0.9434,
@@ -669,95 +580,6 @@
       "train_accuracy": 1.0,
       "train_macro_f1": 1.0,
       "overfitting_gap": 0.0509
-    },
-    {
-      "model_name": "Artificial Neural Network (ANN)",
-      "framework": "tensorflow-keras",
-      "accuracy": 0.9434,
-      "precision": 0.9445,
-      "recall": 0.9434,
-      "f1_score": 0.9434,
-      "macro_precision": 0.9443,
-      "macro_recall": 0.9411,
-      "macro_f1": 0.9421,
-      "weighted_f1": 0.9434,
-      "roc_auc": 0.9806,
-      "cv_macro_f1": 0.964,
-      "confusion_matrix": [
-        [
-          47,
-          1,
-          1,
-          0
-        ],
-        [
-          1,
-          34,
-          0,
-          2
-        ],
-        [
-          1,
-          0,
-          31,
-          2
-        ],
-        [
-          0,
-          1,
-          0,
-          38
-        ]
-      ],
-      "classification_report": {
-        "Cystic Fibrosis": {
-          "precision": 0.9591836734693877,
-          "recall": 0.9591836734693877,
-          "f1-score": 0.9591836734693877,
-          "support": 49.0
-        },
-        "Hemophilia": {
-          "precision": 0.9444444444444444,
-          "recall": 0.918918918918919,
-          "f1-score": 0.9315068493150684,
-          "support": 37.0
-        },
-        "Sickle Cell Anemia": {
-          "precision": 0.96875,
-          "recall": 0.9117647058823529,
-          "f1-score": 0.9393939393939394,
-          "support": 34.0
-        },
-        "Thalassemia": {
-          "precision": 0.9047619047619048,
-          "recall": 0.9743589743589743,
-          "f1-score": 0.9382716049382716,
-          "support": 39.0
-        },
-        "accuracy": 0.9433962264150944,
-        "macro avg": {
-          "precision": 0.9442850056689341,
-          "recall": 0.9410565681574085,
-          "f1-score": 0.9420890167791667,
-          "support": 159.0
-        },
-        "weighted avg": {
-          "precision": 0.9444506838374763,
-          "recall": 0.9433962264150944,
-          "f1-score": 0.9433820123059375,
-          "support": 159.0
-        }
-      },
-      "classification_report_text": "                    precision    recall  f1-score   support\n\n   Cystic Fibrosis       0.96      0.96      0.96        49\n        Hemophilia       0.94      0.92      0.93        37\nSickle Cell Anemia       0.97      0.91      0.94        34\n       Thalassemia       0.90      0.97      0.94        39\n\n          accuracy                           0.94       159\n         macro avg       0.94      0.94      0.94       159\n      weighted avg       0.94      0.94      0.94       159\n",
-      "best_params": {
-        "architecture": "64-32-16-4 MLP (softmax)",
-        "epochs_trained": "59",
-        "batch_size": "32",
-        "class_weight": "balanced"
-      },
-      "train_accuracy": 0.9717,
-      "train_macro_f1": 0.9717,
-      "overfitting_gap": 0.0297
     }
   ],
   "hierarchical_evaluation": {
@@ -769,9 +591,9 @@
       "Sickle Cell Anemia",
       "Thalassemia"
     ],
-    "end_to_end_accuracy": 0.935,
-    "end_to_end_macro_f1": 0.9338,
-    "end_to_end_weighted_f1": 0.9348,
+    "end_to_end_accuracy": 0.925,
+    "end_to_end_macro_f1": 0.925,
+    "end_to_end_weighted_f1": 0.9249,
     "confusion_matrix": [
       [
         37,
@@ -781,8 +603,8 @@
         1
       ],
       [
-        0,
-        47,
+        2,
+        45,
         1,
         1,
         0
@@ -811,15 +633,15 @@
     ],
     "classification_report": {
       "Breast Cancer": {
-        "precision": 0.9487179487179487,
+        "precision": 0.9024390243902439,
         "recall": 0.9024390243902439,
-        "f1-score": 0.925,
+        "f1-score": 0.9024390243902439,
         "support": 41.0
       },
       "Cystic Fibrosis": {
-        "precision": 0.94,
-        "recall": 0.9591836734693877,
-        "f1-score": 0.9494949494949495,
+        "precision": 0.9375,
+        "recall": 0.9183673469387755,
+        "f1-score": 0.9278350515463918,
         "support": 49.0
       },
       "Hemophilia": {
@@ -840,17 +662,17 @@
         "f1-score": 0.9397590361445783,
         "support": 39.0
       },
-      "accuracy": 0.935,
+      "accuracy": 0.925,
       "macro avg": {
-        "precision": 0.9370127519539284,
-        "recall": 0.9330558591267752,
-        "f1-score": 0.9338409169513238,
+        "precision": 0.9272569670883876,
+        "recall": 0.9248925938206529,
+        "f1-score": 0.924996742239661,
         "support": 200.0
       },
       "weighted avg": {
-        "precision": 0.9368838818044699,
-        "recall": 0.935,
-        "f1-score": 0.9347895384961918,
+        "precision": 0.9267842023172905,
+        "recall": 0.925,
+        "f1-score": 0.9248578634987952,
         "support": 200.0
       }
     }

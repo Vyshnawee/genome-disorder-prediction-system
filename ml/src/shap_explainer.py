@@ -3,7 +3,6 @@
 Supports:
 - LogisticRegression / linear models -> shap.LinearExplainer
 - RandomForest / DecisionTree / XGBoost / binary GradientBoosting -> shap.TreeExplainer
-- TensorFlow / Keras ANN -> shap.GradientExplainer
 - Fallback for unsupported estimators (e.g. multiclass GradientBoosting) -> shap.KernelExplainer
 """
 
@@ -62,10 +61,6 @@ def build_shap_explainer(
 
     Returns (explainer, explainer_name, unit_label).
     """
-    if framework == "tensorflow-keras":
-        bg = background_transformed[: min(len(background_transformed), 100)]
-        return shap.GradientExplainer(estimator, bg), "GradientExplainer", "probability"
-
     if isinstance(estimator, LogisticRegression):
         bg = background_transformed[: min(len(background_transformed), 100)]
         masker = shap.maskers.Independent(bg, max_samples=len(bg))
@@ -207,20 +202,12 @@ class ShapExplainerService:
         self._cache_size = cache_size
 
         # Extract Stage 1 estimator & preprocessor
-        if pipeline._sklearn_pipeline is not None:
-            self._s1_preprocessor = pipeline._sklearn_pipeline.named_steps["preprocessor"]
-            self._s1_estimator = pipeline._sklearn_pipeline.named_steps["classifier"]
-        else:
-            self._s1_preprocessor = pipeline._ann_preprocessor
-            self._s1_estimator = pipeline._keras_model
+        self._s1_preprocessor = pipeline._sklearn_pipeline.named_steps["preprocessor"]
+        self._s1_estimator = pipeline._sklearn_pipeline.named_steps["classifier"]
 
         # Extract Stage 2 estimator & preprocessor
-        if pipeline._disease_sklearn_pipeline is not None:
-            self._s2_preprocessor = pipeline._disease_sklearn_pipeline.named_steps["preprocessor"]
-            self._s2_estimator = pipeline._disease_sklearn_pipeline.named_steps["classifier"]
-        else:
-            self._s2_preprocessor = pipeline._disease_ann_preprocessor
-            self._s2_estimator = pipeline._disease_keras_model
+        self._s2_preprocessor = pipeline._disease_sklearn_pipeline.named_steps["preprocessor"]
+        self._s2_estimator = pipeline._disease_sklearn_pipeline.named_steps["classifier"]
 
         self._s1_feature_names = get_transformed_feature_names(self._s1_preprocessor)
         self._s2_feature_names = get_transformed_feature_names(self._s2_preprocessor)
@@ -321,17 +308,14 @@ class ShapExplainerService:
             raw_s2 = self._s2_explainer.shap_values(X2_trans)
             s2_arr = _normalize_shap_array(raw_s2, len(s2_local_positions), len(self._s2_feature_names))
             s2_expected = getattr(self._s2_explainer, "expected_value", None)
-            if self.pipeline._disease_sklearn_pipeline is not None:
-                raw_cls = getattr(
-                    self.pipeline._disease_sklearn_pipeline,
-                    "classes_",
-                    np.arange(len(self.pipeline._disease_label_encoder.classes_)),
-                )
-                s2_class_labels = [
-                    str(c) for c in self.pipeline._disease_label_encoder.inverse_transform(raw_cls)
-                ]
-            else:
-                s2_class_labels = [str(c) for c in self.pipeline._disease_label_encoder.classes_]
+            raw_cls = getattr(
+                self.pipeline._disease_sklearn_pipeline,
+                "classes_",
+                np.arange(len(self.pipeline._disease_label_encoder.classes_)),
+            )
+            s2_class_labels = [
+                str(c) for c in self.pipeline._disease_label_encoder.inverse_transform(raw_cls)
+            ]
 
         s2_pos_lookup = {local_pos: s2_idx for s2_idx, local_pos in enumerate(s2_local_positions)}
 

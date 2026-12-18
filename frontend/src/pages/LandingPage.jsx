@@ -60,16 +60,16 @@ export default function LandingPage() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#38BDF8] mb-5">
               <Sparkles className="w-3.5 h-3.5" />
-              Clinical Machine Learning &amp; Deep Learning Benchmark
+              Clinical Machine Learning &amp; SHAP Explainability
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-              Advanced Genetic Disorder Prediction Model Empowered with Deep Learning (AGDPM)
+              Advanced Genetic Disorder Prediction Model (AGDPM)
             </h1>
             <p className="mt-5 text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
               Predict whether patient clinical indicators, hematology results, family history, and
               genetic markers align with a <span className="font-semibold text-white">Single gene inherited disease</span> or
               a <span className="font-semibold text-white">Multifactorial genetic disorder</span> using
-              leakage-free, cross-validated ML &amp; ANN models.
+              leakage-free, cross-validated ML models.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -157,8 +157,8 @@ export default function LandingPage() {
             },
             {
               icon: BarChart3,
-              title: '6-Model Performance Benchmark',
-              desc: 'Compare Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, XGBoost, and Keras ANN.',
+              title: '5-Model Performance Benchmark',
+              desc: 'Compare Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, and XGBoost.',
             },
             {
               icon: Lock,
@@ -228,7 +228,7 @@ export default function LandingPage() {
               'React 18 + Vite + Tailwind CSS',
               'FastAPI + Pydantic v2',
               'Scikit-learn & XGBoost',
-              'TensorFlow / Keras ANN',
+              'SHAP Explainability',
               'SQLAlchemy + Alembic',
               'Argon2 + JWT Security',
             ].map((tech) => (
@@ -245,7 +245,7 @@ export default function LandingPage() {
       <footer className="bg-white border-t border-slate-200 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p className="font-semibold text-[#102A43]">
-            AGDPM — Advanced Genetic Disorder Prediction Model Empowered with Deep Learning
+            AGDPM — Advanced Genetic Disorder Prediction Model
           </p>
           <p>Statistical prediction tool for research &amp; academic demonstration — not a medical diagnosis.</p>
         </div>

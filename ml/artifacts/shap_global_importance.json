@@ -1,7 +1,7 @@
 {
   "stage1": {
-    "explainer_type": "LinearExplainer",
-    "unit": "log_odds",
+    "explainer_type": "TreeExplainer",
+    "unit": "probability",
     "sample_size": 100,
     "feature_order": [
       "Age",
@@ -21,74 +21,74 @@
       {
         "feature": "BRCA1_Expression",
         "label": "BRCA1 Expression",
-        "mean_abs_shap": 1.134772,
-        "importance_percent": 31.99
-      },
-      {
-        "feature": "IL6_Level",
-        "label": "IL-6 Level",
-        "mean_abs_shap": 0.610737,
-        "importance_percent": 17.21
-      },
-      {
-        "feature": "Hemoglobin",
-        "label": "Hemoglobin",
-        "mean_abs_shap": 0.557653,
-        "importance_percent": 15.72
-      },
-      {
-        "feature": "Sweat_Chloride",
-        "label": "Sweat Chloride",
-        "mean_abs_shap": 0.344697,
-        "importance_percent": 9.72
-      },
-      {
-        "feature": "Fetal_Hemoglobin",
-        "label": "Fetal Hemoglobin",
-        "mean_abs_shap": 0.223319,
-        "importance_percent": 6.29
+        "mean_abs_shap": 0.141472,
+        "importance_percent": 38.07
       },
       {
         "feature": "p53_Mutation",
         "label": "p53 Mutation",
-        "mean_abs_shap": 0.189909,
-        "importance_percent": 5.35
+        "mean_abs_shap": 0.065663,
+        "importance_percent": 17.67
       },
       {
-        "feature": "Serum_Ferritin",
-        "label": "Serum Ferritin",
-        "mean_abs_shap": 0.186301,
-        "importance_percent": 5.25
+        "feature": "IL6_Level",
+        "label": "IL-6 Level",
+        "mean_abs_shap": 0.04415,
+        "importance_percent": 11.88
       },
       {
-        "feature": "Sickled_RBC_Percent",
-        "label": "Sickled RBC %",
-        "mean_abs_shap": 0.08419,
-        "importance_percent": 2.37
+        "feature": "Hemoglobin",
+        "label": "Hemoglobin",
+        "mean_abs_shap": 0.03346,
+        "importance_percent": 9.0
       },
       {
-        "feature": "Family_History",
-        "label": "Family History",
-        "mean_abs_shap": 0.07693,
-        "importance_percent": 2.17
+        "feature": "Fetal_Hemoglobin",
+        "label": "Fetal Hemoglobin",
+        "mean_abs_shap": 0.032333,
+        "importance_percent": 8.7
       },
       {
-        "feature": "Age",
-        "label": "Age",
-        "mean_abs_shap": 0.07611,
-        "importance_percent": 2.15
-      },
-      {
-        "feature": "Gender",
-        "label": "Gender",
-        "mean_abs_shap": 0.049389,
-        "importance_percent": 1.39
+        "feature": "Sweat_Chloride",
+        "label": "Sweat Chloride",
+        "mean_abs_shap": 0.032038,
+        "importance_percent": 8.62
       },
       {
         "feature": "RDW_CV",
         "label": "RDW-CV",
-        "mean_abs_shap": 0.013709,
-        "importance_percent": 0.39
+        "mean_abs_shap": 0.009794,
+        "importance_percent": 2.64
+      },
+      {
+        "feature": "Serum_Ferritin",
+        "label": "Serum Ferritin",
+        "mean_abs_shap": 0.006082,
+        "importance_percent": 1.64
+      },
+      {
+        "feature": "Sickled_RBC_Percent",
+        "label": "Sickled RBC %",
+        "mean_abs_shap": 0.004274,
+        "importance_percent": 1.15
+      },
+      {
+        "feature": "Age",
+        "label": "Age",
+        "mean_abs_shap": 0.001828,
+        "importance_percent": 0.49
+      },
+      {
+        "feature": "Gender",
+        "label": "Gender",
+        "mean_abs_shap": 0.00025,
+        "importance_percent": 0.07
+      },
+      {
+        "feature": "Family_History",
+        "label": "Family History",
+        "mean_abs_shap": 0.00024,
+        "importance_percent": 0.06
       }
     ]
   },

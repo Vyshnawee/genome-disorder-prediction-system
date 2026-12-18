@@ -53,7 +53,10 @@
     "best_params": {
       "classifier__C": "0.1",
       "classifier__class_weight": "balanced"
-    }
+    },
+    "train_accuracy": 0.9838,
+    "train_macro_f1": 0.9749,
+    "overfitting_gap": 0.0218
   },
   {
     "model_name": "Decision Tree",
@@ -110,7 +113,10 @@
       "classifier__class_weight": "None",
       "classifier__max_depth": "3",
       "classifier__min_samples_split": "2"
-    }
+    },
+    "train_accuracy": 0.9862,
+    "train_macro_f1": 0.9788,
+    "overfitting_gap": 0.0484
   },
   {
     "model_name": "Random Forest",
@@ -168,7 +174,10 @@
       "classifier__max_depth": "5",
       "classifier__min_samples_split": "5",
       "classifier__n_estimators": "200"
-    }
+    },
+    "train_accuracy": 0.9838,
+    "train_macro_f1": 0.9749,
+    "overfitting_gap": 0.0363
   },
   {
     "model_name": "Gradient Boosting",
@@ -225,7 +234,10 @@
       "classifier__learning_rate": "0.05",
       "classifier__max_depth": "3",
       "classifier__n_estimators": "100"
-    }
+    },
+    "train_accuracy": 0.9925,
+    "train_macro_f1": 0.9884,
+    "overfitting_gap": 0.0497
   },
   {
     "model_name": "XGBoost",
@@ -283,64 +295,9 @@
       "classifier__max_depth": "3",
       "classifier__n_estimators": "100",
       "classifier__scale_pos_weight": "0.2579"
-    }
-  },
-  {
-    "model_name": "Artificial Neural Network (ANN)",
-    "framework": "tensorflow-keras",
-    "accuracy": 0.955,
-    "precision": 0.9555,
-    "recall": 0.955,
-    "f1_score": 0.9552,
-    "macro_precision": 0.9278,
-    "macro_recall": 0.9355,
-    "macro_f1": 0.9316,
-    "weighted_f1": 0.9552,
-    "roc_auc": 0.9509,
-    "cv_macro_f1": 0.9729,
-    "confusion_matrix": [
-      [
-        37,
-        4
-      ],
-      [
-        5,
-        154
-      ]
-    ],
-    "classification_report": {
-      "Multifactorial genetic disorder": {
-        "precision": 0.8809523809523809,
-        "recall": 0.9024390243902439,
-        "f1-score": 0.891566265060241,
-        "support": 41.0
-      },
-      "Single gene inherited disease": {
-        "precision": 0.9746835443037974,
-        "recall": 0.9685534591194969,
-        "f1-score": 0.9716088328075709,
-        "support": 159.0
-      },
-      "accuracy": 0.955,
-      "macro avg": {
-        "precision": 0.9278179626280891,
-        "recall": 0.9354962417548705,
-        "f1-score": 0.9315875489339059,
-        "support": 200.0
-      },
-      "weighted avg": {
-        "precision": 0.955468655816757,
-        "recall": 0.955,
-        "f1-score": 0.9552001064193683,
-        "support": 200.0
-      }
     },
-    "classification_report_text": "                                 precision    recall  f1-score   support\n\nMultifactorial genetic disorder       0.88      0.90      0.89        41\n  Single gene inherited disease       0.97      0.97      0.97       159\n\n                       accuracy                           0.95       200\n                      macro avg       0.93      0.94      0.93       200\n                   weighted avg       0.96      0.95      0.96       200\n",
-    "best_params": {
-      "architecture": "64-32-16-1 MLP",
-      "epochs_trained": "28",
-      "batch_size": "32",
-      "class_weight": "balanced"
-    }
+    "train_accuracy": 0.985,
+    "train_macro_f1": 0.9769,
+    "overfitting_gap": 0.0382
   }
 ]

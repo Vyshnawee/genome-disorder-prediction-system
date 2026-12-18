@@ -1,4 +1,4 @@
-AGDPM Stage 2 Disease Classification Report (2026-12-12T12:10:32.299245+00:00)
+AGDPM Stage 2 Disease Classification Report (2026-12-18T13:28:52.722260+00:00)
 ====================================================================
 Best Model: Random Forest
 Train Subset: 636 single-gene records | Test Subset: 159
@@ -69,18 +69,5 @@ Sickle Cell Anemia       0.97      0.91      0.94        34
          macro avg       0.95      0.95      0.95       159
       weighted avg       0.95      0.95      0.95       159
 
---- Artificial Neural Network (ANN) (tensorflow-keras) ---
-Accuracy: 0.9434 | Precision(W): 0.9445 | Recall(W): 0.9434 | F1(W): 0.9434 | Macro-F1: 0.9421 | ROC-AUC: 0.9806 | CV Macro-F1: 0.9640 | Train Macro-F1: 0.9717 | Overfit Gap: +0.0297
-                    precision    recall  f1-score   support
-
-   Cystic Fibrosis       0.96      0.96      0.96        49
-        Hemophilia       0.94      0.92      0.93        37
-Sickle Cell Anemia       0.97      0.91      0.94        34
-       Thalassemia       0.90      0.97      0.94        39
-
-          accuracy                           0.94       159
-         macro avg       0.94      0.94      0.94       159
-      weighted avg       0.94      0.94      0.94       159
-
 === Complete End-to-End Hierarchical Evaluation (n=200 held-out test records) ===
-End-to-End Accuracy: 0.9350 | Macro-F1: 0.9338 | Weighted-F1: 0.9348
+End-to-End Accuracy: 0.9250 | Macro-F1: 0.9250 | Weighted-F1: 0.9249

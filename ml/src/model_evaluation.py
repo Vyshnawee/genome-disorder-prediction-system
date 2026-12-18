@@ -340,86 +340,16 @@ def evaluate_classical_models_loop(
     return all_metrics
 
 
-def evaluate_ann_bundle(
-    ann_model: Any,
-    ann_preprocessor: Any,
-    ann_info: Dict[str, Any],
-    X_train: pd.DataFrame,
-    y_train: np.ndarray,
-    X_test: pd.DataFrame,
-    y_test: np.ndarray,
-    class_names: Optional[List[str]] = None,
-) -> Dict[str, Any]:
-    """Shared evaluation helper for trained Stage 1 or Stage 2 Keras ANN models."""
-    X_test_ann = ann_preprocessor.transform(X_test)
-    X_train_ann = ann_preprocessor.transform(X_train)
-
-    if class_names is not None:
-        ann_prob = ann_model.predict(X_test_ann, verbose=0)
-        ann_pred = np.argmax(ann_prob, axis=1)
-        ann_train_pred = np.argmax(ann_model.predict(X_train_ann, verbose=0), axis=1)
-        metrics = evaluate_multiclass_predictions(
-            model_name="Artificial Neural Network (ANN)",
-            class_names=class_names,
-            y_true=y_test,
-            y_pred=ann_pred,
-            y_prob=ann_prob,
-            cv_macro_f1=ann_info["cv_macro_f1"],
-            best_params=ann_info["best_params"],
-            framework=ann_info["framework"],
-            y_train_true=y_train,
-            y_train_pred=ann_train_pred,
-        )
-    else:
-        ann_prob = ann_model.predict(X_test_ann, verbose=0).ravel()
-        ann_pred = (ann_prob >= 0.5).astype(int)
-        ann_train_pred = (ann_model.predict(X_train_ann, verbose=0).ravel() >= 0.5).astype(int)
-        metrics = evaluate_predictions(
-            model_name="Artificial Neural Network (ANN)",
-            y_true=y_test,
-            y_pred=ann_pred,
-            y_prob_pos=ann_prob,
-            cv_macro_f1=ann_info["cv_macro_f1"],
-            best_params=ann_info["best_params"],
-            framework=ann_info["framework"],
-            y_train_true=y_train,
-            y_train_pred=ann_train_pred,
-        )
-
-    roc_str = f"{metrics['roc_auc']:.4f}" if metrics["roc_auc"] is not None else "N/A"
-    print(
-        f"  - {'ANN (Keras)':20s} | Acc={metrics['accuracy']:.4f} | "
-        f"Macro-F1={metrics['macro_f1']:.4f} | CV-F1={metrics['cv_macro_f1']:.4f} | "
-        f"ROC-AUC={roc_str}"
-    )
-    return metrics
-
-
 def save_stage_artifacts(
     artifacts_dir: Path,
     prefix: str,
     best_name: str,
-    all_metrics: List[Dict[str, Any]],
     classical_results: Dict[str, Dict[str, Any]],
-    ann_model: Any,
-    ann_preprocessor: Any,
-) -> Dict[str, Any]:
-    """Serialize ANN (if trained), best classical pipeline, and overall best stage artifacts."""
-    if ann_model is not None and ann_preprocessor is not None:
-        ann_model.save(artifacts_dir / f"{prefix}ann_model.keras")
-        joblib.dump(ann_preprocessor, artifacts_dir / f"{prefix}ann_preprocessor.joblib")
-
-    best_classical = select_best_model([m for m in all_metrics if m["framework"] != "tensorflow-keras"])
-    best_classical_pipe = classical_results[best_classical["model_name"]]["model"]
-    joblib.dump(best_classical_pipe, artifacts_dir / f"{prefix}best_classical_model.joblib")
-
-    if best_name == "Artificial Neural Network (ANN)":
-        joblib.dump(ann_preprocessor, artifacts_dir / f"{prefix}preprocessor.joblib")
-    else:
-        best_pipeline = classical_results[best_name]["model"]
-        joblib.dump(best_pipeline, artifacts_dir / f"{prefix}best_model.joblib")
-        joblib.dump(best_pipeline.named_steps["preprocessor"], artifacts_dir / f"{prefix}preprocessor.joblib")
-    return best_classical
+) -> None:
+    """Serialize best validated stage pipeline and its fitted preprocessor."""
+    best_pipeline = classical_results[best_name]["model"]
+    joblib.dump(best_pipeline, artifacts_dir / f"{prefix}best_model.joblib")
+    joblib.dump(best_pipeline.named_steps["preprocessor"], artifacts_dir / f"{prefix}preprocessor.joblib")
 
 
 def write_stage_metadata_and_reports(

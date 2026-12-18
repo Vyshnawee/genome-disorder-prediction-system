@@ -129,7 +129,7 @@ def test_api_shap_persistence_no_recalculation_and_global_metrics(client):
     resp_sg = client.post("/api/predict", json=SAMPLE_THALASSEMIA, headers=headers)
     assert resp_sg.status_code == 201, resp_sg.text
     body_sg = resp_sg.json()
-    assert body_sg["shap_explanations"]["stage1"]["explainer_type"] == "LinearExplainer"
+    assert body_sg["shap_explanations"]["stage1"]["explainer_type"] == "TreeExplainer"
     assert body_sg["shap_explanations"]["stage2"]["explainer_type"] == "TreeExplainer"
     assert body_sg["shap_explanations"]["stage2"]["explained_class"] == "Thalassemia"
 
@@ -152,7 +152,7 @@ def test_api_shap_persistence_no_recalculation_and_global_metrics(client):
     metrics_resp = client.get("/api/model/metrics", headers=headers)
     assert metrics_resp.status_code == 200
     global_shap = metrics_resp.json()["global_shap_importance"]
-    assert global_shap["stage1"]["explainer_type"] == "LinearExplainer"
+    assert global_shap["stage1"]["explainer_type"] == "TreeExplainer"
     assert global_shap["stage2"]["explainer_type"] == "TreeExplainer"
     assert len(global_shap["stage1"]["features"]) == 12
     assert len(global_shap["stage2"]["features"]) == 12

@@ -1,17 +1,13 @@
 """Hierarchical prediction pipeline module for AGDPM inference (Stage 1 + Stage 2)."""
 
 import json
-import os
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List
 import joblib
 import numpy as np
 import pandas as pd
 
-os.environ.setdefault("KERAS_HOME", str(Path(__file__).resolve().parents[1] / ".keras"))
-
 from .config import (
-    CLASS_NAMES,
     DISEASE_PREDICTION_BASIS_CLASSIFIER,
     DISEASE_PREDICTION_BASIS_DATASET_SUBCLASS,
     INDEX_TO_LABEL,
@@ -23,7 +19,7 @@ from .data_ingestion import FEATURE_COLUMNS
 
 
 class PredictPipeline:
-    """Loads serialized Stage 1 & Stage 2 model/preprocessing artifacts once and serves hierarchical predictions."""
+    """Loads serialized Stage 1 & Stage 2 model/preprocessing pipelines once and serves hierarchical predictions."""
 
     def __init__(self, artifacts_dir: Path | str):
         self.artifacts_dir = Path(artifacts_dir)
@@ -34,12 +30,7 @@ class PredictPipeline:
         self.model_version: str = self.metadata["model_version"]
         self.confidence_threshold: float = float(self.metadata.get("confidence_threshold", 0.80))
         self.best_framework: str = self.metadata["best_model"]["framework"]
-
-        self._sklearn_pipeline, self._keras_model, self._ann_preprocessor = self._load_stage_models(
-            prefix="",
-            framework=self.best_framework,
-            stage_label="Stage 1",
-        )
+        self._sklearn_pipeline = self._load_stage_pipeline(prefix="", stage_label="Stage 1")
 
         # ---- Stage 2: Single-Gene Specific Disease Classification ----
         self.disease_metadata = self._load_metadata(
@@ -56,15 +47,8 @@ class PredictPipeline:
         if not encoder_path.exists():
             raise FileNotFoundError(f"Stage 2 label encoder not found at {encoder_path}.")
         self._disease_label_encoder = joblib.load(encoder_path)
-
-        (
-            self._disease_sklearn_pipeline,
-            self._disease_keras_model,
-            self._disease_ann_preprocessor,
-        ) = self._load_stage_models(
-            prefix="disease_",
-            framework=self.disease_framework,
-            stage_label="Stage 2",
+        self._disease_sklearn_pipeline = self._load_stage_pipeline(
+            prefix="disease_", stage_label="Stage 2"
         )
 
     def _load_metadata(self, filename: str, hint: str) -> Dict[str, Any]:
@@ -74,25 +58,11 @@ class PredictPipeline:
         with open(meta_path, "r", encoding="utf-8") as f:
             return json.load(f)
 
-    def _load_stage_models(
-        self,
-        prefix: str,
-        framework: str,
-        stage_label: str,
-    ) -> Tuple[Optional[Any], Optional[Any], Optional[Any]]:
-        if framework == "tensorflow-keras":
-            import tensorflow as tf
-
-            keras_path = self.artifacts_dir / f"{prefix}ann_model.keras"
-            prep_path = self.artifacts_dir / f"{prefix}ann_preprocessor.joblib"
-            if not keras_path.exists() or not prep_path.exists():
-                raise FileNotFoundError(f"{stage_label} ANN model or preprocessor artifact is missing.")
-            return None, tf.keras.models.load_model(keras_path), joblib.load(prep_path)
-
+    def _load_stage_pipeline(self, prefix: str, stage_label: str) -> Any:
         model_path = self.artifacts_dir / f"{prefix}best_model.joblib"
         if not model_path.exists():
             raise FileNotFoundError(f"{stage_label} serialized model not found at {model_path}.")
-        return joblib.load(model_path), None, None
+        return joblib.load(model_path)
 
     def _prepare_dataframe(self, records: List[Dict[str, Any]]) -> pd.DataFrame:
         df = pd.DataFrame(records)
@@ -109,15 +79,9 @@ class PredictPipeline:
         if not records:
             return []
         df = self._prepare_dataframe(records)
-        if self._sklearn_pipeline is not None:
-            probs = self._sklearn_pipeline.predict_proba(df)
-            raw_classes = getattr(self._sklearn_pipeline, "classes_", [0, 1])
-            ordered_labels = [INDEX_TO_LABEL[int(c)] for c in raw_classes]
-        else:
-            transformed = self._ann_preprocessor.transform(df)
-            pos_probs = self._keras_model.predict(transformed, verbose=0).ravel()
-            probs = np.column_stack([1.0 - pos_probs, pos_probs])
-            ordered_labels = list(CLASS_NAMES)
+        probs = self._sklearn_pipeline.predict_proba(df)
+        raw_classes = getattr(self._sklearn_pipeline, "classes_", [0, 1])
+        ordered_labels = [INDEX_TO_LABEL[int(c)] for c in raw_classes]
 
         stage1_results: List[Dict[str, Any]] = []
         for row_probs in probs:
@@ -142,20 +106,15 @@ class PredictPipeline:
         if not records:
             return []
         df = self._prepare_dataframe(records)
-        if self._disease_sklearn_pipeline is not None:
-            d_probs = self._disease_sklearn_pipeline.predict_proba(df)
-            raw_classes = getattr(
-                self._disease_sklearn_pipeline,
-                "classes_",
-                np.arange(len(self._disease_label_encoder.classes_)),
-            )
-            class_labels = [
-                str(lbl) for lbl in self._disease_label_encoder.inverse_transform(raw_classes)
-            ]
-        else:
-            transformed = self._disease_ann_preprocessor.transform(df)
-            d_probs = self._disease_keras_model.predict(transformed, verbose=0)
-            class_labels = [str(c) for c in self._disease_label_encoder.classes_]
+        d_probs = self._disease_sklearn_pipeline.predict_proba(df)
+        raw_classes = getattr(
+            self._disease_sklearn_pipeline,
+            "classes_",
+            np.arange(len(self._disease_label_encoder.classes_)),
+        )
+        class_labels = [
+            str(lbl) for lbl in self._disease_label_encoder.inverse_transform(raw_classes)
+        ]
 
         stage2_results: List[Dict[str, Any]] = []
         for row_probs in d_probs:

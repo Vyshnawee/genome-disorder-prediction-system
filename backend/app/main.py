@@ -38,7 +38,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description="REST API for Advanced Genetic Disorder Prediction Model Empowered with Deep Learning (AGDPM)",
+    description="REST API for Advanced Genetic Disorder Prediction Model (AGDPM)",
     lifespan=lifespan,
 )
 

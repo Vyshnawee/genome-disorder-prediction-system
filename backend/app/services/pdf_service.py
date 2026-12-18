@@ -77,7 +77,7 @@ if _REPORTLAB_AVAILABLE:
         elements = [
             Paragraph("AGDPM Hierarchical Genetic Disorder &amp; Disease Report", title_style),
             Paragraph(
-                "Advanced Genetic Disorder Prediction Model Empowered with Deep Learning",
+                "Advanced Genetic Disorder Prediction Model (AGDPM)",
                 subtitle_style,
             ),
         ]

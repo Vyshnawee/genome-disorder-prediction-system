@@ -26,7 +26,7 @@ describe('AGDPM Frontend', () => {
     render(<App />)
     expect(
       await screen.findByRole('heading', {
-        name: /Advanced Genetic Disorder Prediction Model Empowered with Deep Learning/i,
+        name: /Advanced Genetic Disorder Prediction Model \(AGDPM\)/i,
       })
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Get Started/i })).toBeInTheDocument()

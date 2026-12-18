@@ -1,9 +1,9 @@
-AGDPM Model Evaluation Report (2026-11-28T13:41:33.848789+00:00)
-================================================================
-Best Model: Logistic Regression
+AGDPM Model Evaluation Report (2026-12-18T13:41:56.101205+00:00)
+====================================================================
+Best Model: Random Forest
 
 --- Logistic Regression (scikit-learn) ---
-Accuracy: 0.9700 | Precision(W): 0.9697 | Recall(W): 0.9700 | F1(W): 0.9697 | Macro-F1: 0.9531 | ROC-AUC: 0.9492 | CV Macro-F1: 0.9729
+Accuracy: 0.9700 | Precision(W): 0.9697 | Recall(W): 0.9700 | F1(W): 0.9697 | Macro-F1: 0.9531 | ROC-AUC: 0.9492 | CV Macro-F1: 0.9729 | Train Macro-F1: 0.9749 | Overfit Gap: +0.0218
                                  precision    recall  f1-score   support
 
 Multifactorial genetic disorder       0.95      0.90      0.93        41
@@ -14,7 +14,7 @@ Multifactorial genetic disorder       0.95      0.90      0.93        41
                    weighted avg       0.97      0.97      0.97       200
 
 --- Decision Tree (scikit-learn) ---
-Accuracy: 0.9550 | Precision(W): 0.9547 | Recall(W): 0.9550 | F1(W): 0.9548 | Macro-F1: 0.9303 | ROC-AUC: 0.9143 | CV Macro-F1: 0.9632
+Accuracy: 0.9550 | Precision(W): 0.9547 | Recall(W): 0.9550 | F1(W): 0.9548 | Macro-F1: 0.9303 | ROC-AUC: 0.9143 | CV Macro-F1: 0.9632 | Train Macro-F1: 0.9788 | Overfit Gap: +0.0484
                                  precision    recall  f1-score   support
 
 Multifactorial genetic disorder       0.90      0.88      0.89        41
@@ -25,7 +25,7 @@ Multifactorial genetic disorder       0.90      0.88      0.89        41
                    weighted avg       0.95      0.95      0.95       200
 
 --- Random Forest (scikit-learn) ---
-Accuracy: 0.9600 | Precision(W): 0.9600 | Recall(W): 0.9600 | F1(W): 0.9600 | Macro-F1: 0.9386 | ROC-AUC: 0.9505 | CV Macro-F1: 0.9748
+Accuracy: 0.9600 | Precision(W): 0.9600 | Recall(W): 0.9600 | F1(W): 0.9600 | Macro-F1: 0.9386 | ROC-AUC: 0.9505 | CV Macro-F1: 0.9748 | Train Macro-F1: 0.9749 | Overfit Gap: +0.0363
                                  precision    recall  f1-score   support
 
 Multifactorial genetic disorder       0.90      0.90      0.90        41
@@ -36,7 +36,7 @@ Multifactorial genetic disorder       0.90      0.90      0.90        41
                    weighted avg       0.96      0.96      0.96       200
 
 --- Gradient Boosting (scikit-learn) ---
-Accuracy: 0.9600 | Precision(W): 0.9600 | Recall(W): 0.9600 | F1(W): 0.9600 | Macro-F1: 0.9386 | ROC-AUC: 0.9551 | CV Macro-F1: 0.9632
+Accuracy: 0.9600 | Precision(W): 0.9600 | Recall(W): 0.9600 | F1(W): 0.9600 | Macro-F1: 0.9386 | ROC-AUC: 0.9551 | CV Macro-F1: 0.9632 | Train Macro-F1: 0.9884 | Overfit Gap: +0.0497
                                  precision    recall  f1-score   support
 
 Multifactorial genetic disorder       0.90      0.90      0.90        41
@@ -47,7 +47,7 @@ Multifactorial genetic disorder       0.90      0.90      0.90        41
                    weighted avg       0.96      0.96      0.96       200
 
 --- XGBoost (xgboost) ---
-Accuracy: 0.9600 | Precision(W): 0.9600 | Recall(W): 0.9600 | F1(W): 0.9600 | Macro-F1: 0.9386 | ROC-AUC: 0.9445 | CV Macro-F1: 0.9706
+Accuracy: 0.9600 | Precision(W): 0.9600 | Recall(W): 0.9600 | F1(W): 0.9600 | Macro-F1: 0.9386 | ROC-AUC: 0.9445 | CV Macro-F1: 0.9706 | Train Macro-F1: 0.9769 | Overfit Gap: +0.0382
                                  precision    recall  f1-score   support
 
 Multifactorial genetic disorder       0.90      0.90      0.90        41
@@ -56,15 +56,4 @@ Multifactorial genetic disorder       0.90      0.90      0.90        41
                        accuracy                           0.96       200
                       macro avg       0.94      0.94      0.94       200
                    weighted avg       0.96      0.96      0.96       200
-
---- Artificial Neural Network (ANN) (tensorflow-keras) ---
-Accuracy: 0.9550 | Precision(W): 0.9555 | Recall(W): 0.9550 | F1(W): 0.9552 | Macro-F1: 0.9316 | ROC-AUC: 0.9509 | CV Macro-F1: 0.9729
-                                 precision    recall  f1-score   support
-
-Multifactorial genetic disorder       0.88      0.90      0.89        41
-  Single gene inherited disease       0.97      0.97      0.97       159
-
-                       accuracy                           0.95       200
-                      macro avg       0.93      0.94      0.93       200
-                   weighted avg       0.96      0.95      0.96       200
 

@@ -18,7 +18,8 @@
   ],
   "excluded_leakage_columns": [
     "Disease",
-    "Disease_Subclass"
+    "Disease_Subclass",
+    "Genetic_Disorder_Classification"
   ],
   "target_column": "Genetic_Disorder_Classification",
   "class_distribution": {

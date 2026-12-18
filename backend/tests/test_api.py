@@ -168,4 +168,4 @@ def test_model_metrics_endpoint_protected(client):
     resp = client.get("/api/model/metrics", headers=headers)
     assert resp.status_code == 200
     data = resp.json()
-    assert len(data["models"]) == 6
+    assert len(data["models"]) == 5

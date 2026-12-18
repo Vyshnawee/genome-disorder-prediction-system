@@ -131,7 +131,7 @@ export default function AppLayout() {
                 Genetic Disorder Risk Classification Console
               </h1>
               <p className="text-xs text-slate-400 hidden sm:block">
-                Statistical ML &amp; Deep Learning Evaluation Platform
+                Two-Stage Machine Learning &amp; SHAP Evaluation Platform
               </p>
             </div>
           </div>
